@@ -1,0 +1,79 @@
+FIGURAS DE RISCO ANGULAR DA CAMPANHA 07
+
+Legenda sugerida (substituir a altitude por 340 km ou 525 km):
+Indicador angular de criticidade para a constelação de [ALTITUDE] km.
+(a) Probabilidade empírica de INR inicial superior a -6 dB por faixa de
+afastamento angular mínimo do receptor FS, para LF de 20% e 50% e alturas
+de 20 m e 40 m. As barras representam IC95% bootstrap pontuais.
+(b) Taxas de detecção, falsas ativações, sinalização total e não detecção
+em função do limiar angular, separadas por fator de carga. A linha vertical
+marca o candidato definido em um conjunto distinto de snapshots.
+
+Unidade do indicador: mínimo do ângulo fora do eixo da antena receptora FS
+entre os feixes ativos no estado inicial, antes do handover. Não se trata
+do ângulo de elevação nem necessariamente do ângulo do maior interferente.
+
+Seleção e avaliação:
+Foram mantidas as partições anteriores: 5.000 snapshots para seleção e
+5.000 para avaliação, por cenário. As figuras usam somente a avaliação.
+Os limites internos das dez faixas são os decis da distribuição angular
+dos dados de seleção, calculados separadamente por altitude, reunindo
+LF20/50 e FS20/40 com igual número de observações. Os limites externos
+foram estendidos a menos/mais infinito para incluir todos os snapshots
+de avaliação. As faixas não possuem largura angular constante.
+Cada ponto é posicionado na mediana angular observada de sua faixa e
+cenário. As linhas apenas conectam estimativas discretas; não são ajustes
+de uma lei contínua. Não há extrapolação fora do domínio observado.
+
+Intervalos do painel (a):
+10.000 reamostragens não paramétricas, com reposição, dos 5.000 snapshots
+completos de avaliação. Mesma sequência de IDs reamostrados entre cenários,
+alinhados pela semente secundária. Semente bootstrap: 20260727.
+Em cada reamostragem, recalculou-se a proporção de críticos em cada faixa.
+Limites: percentis 2,5 e 97,5. Faixas e limiares foram mantidos fixos.
+São ICs pontuais condicionais à partição, não uma banda simultânea.
+
+IMPORTANTE: em 340 km, LF50%, algumas faixas contêm somente críticos.
+Nesses casos, o bootstrap empírico retorna [100%, 100%]. Isso é uma
+limitação do bootstrap de proporções na fronteira, não demonstra que a
+probabilidade populacional seja exatamente 100% ou que não haja incerteza.
+Essas linhas estão identificadas por bootstrap_degenerate=True no CSV:
+FS20 m: faixas 1 e 3; FS40 m: faixas 1 e 2.
+Nenhum intervalo foi substituído por outro método silenciosamente.
+
+Denominadores do painel (b):
+Críticos detectados = TP / (TP + FN).
+Falsas ativações = FP / (FP + TN), entre os não críticos.
+Sinalizados (total) = (TP + FP) / N.
+Críticos não detectados = FN / (TP + FN).
+Logo, detecção e não detecção somam 100%.
+As curvas não representam reassociações efetivamente realizadas.
+
+Limiares preservados:
+340 km: sinalizar se psi_RX,min < 8,5 graus.
+525 km: sinalizar se psi_RX,min > 11,0 graus.
+Ambos selecionados anteriormente pelo máximo de Youden médio entre os
+quatro cenários de cada altitude, somente nos dados de seleção.
+Não foram reajustados após a inspeção destas figuras. Sua interpretação
+continua exploratória, sem validação como regra operacional.
+
+Diferenças em relação à Figura 7 do PIBIC:
+O evento agora é INR inicial > -6 dB, em vez de potência espectral acima
+de -154 dBW/MHz. Não há média entre fatores de carga ou entre altitudes.
+O PIBIC usou intervalos Clopper-Pearson com ajuste entre cenários e faixa
+intercenários Q1-Q3; essas medidas não foram rotuladas como bootstrap aqui.
+O universo angular também difere: aqui são feixes ativos exportados;
+naquela análise eram satélites candidatos à associação.
+
+CSV homônimo de cada PNG:
+panel=a: limites, mediana angular, n_snapshots, critical_count, risk,
+ci95_low, ci95_high e identificação de intervalos degenerados.
+panel=b: threshold_deg, tpr, fpr, flagged e fnr por LF/altura.
+Probabilidades e taxas estão armazenadas entre 0 e 1, não em porcentagem.
+Colunas não aplicáveis ao painel ficam vazias. Limites externos infinitos
+são limites de classificação, não ângulos medidos.
+
+Todos os registros de origem foram apenas lidos. Os hashes SHA256 das
+quatro tabelas utilizadas foram conferidos antes e depois da geração.
+Fontes e verificações: metodo_e_validacao.json.
+Script reproduzível: ../figura7_tcc.py.

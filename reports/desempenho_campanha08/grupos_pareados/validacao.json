@@ -1,0 +1,8 @@
+{
+  "configurations": 88,
+  "rows": 1232,
+  "paired_cohorts_verified": true,
+  "source_metadata_unchanged": true,
+  "bootstrap_replicates": 10000,
+  "empty_bootstraps": 0
+}

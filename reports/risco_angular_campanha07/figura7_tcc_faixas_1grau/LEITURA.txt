@@ -1,0 +1,34 @@
+Versão detalhada da Figura 7: faixas angulares fixas de 1 grau.
+
+Esta versão preserva os 5.000 snapshots de avaliação por cenário, os
+limiares candidatos e as curvas do painel (b) da análise anterior.
+A única alteração analítica é o detalhamento descritivo do painel (a)
+em faixas [5,6), [6,7), ..., [19,20), em vez de dez faixas por quantis.
+Foi realizado após inspecionar a figura anterior, não é uma nova validação
+independente. Nenhum limiar foi reajustado.
+
+Os pontos são posicionados na mediana angular das observações da faixa.
+Barras: IC95% pontual por bootstrap de snapshots, 10.000 reamostragens,
+com os mesmos IDs reamostrados entre cenários. Não são bandas simultâneas.
+As linhas entre os pontos não representam um ajuste contínuo.
+
+Não há probabilidade estimada igual a zero por ausência de dados.
+Faixas vazias têm n_snapshots=0 e risk/ci95_low/ci95_high vazios no CSV.
+A região cinza começa no maior ângulo observado na avaliação:
+aproximadamente 16,408 graus em 340 km e 18,141 graus em 525 km.
+O restante da última faixa ocupada também não tem observações.
+
+Em 525 km, a faixa [18,19) contém apenas 18 snapshots por cenário.
+Essa pequena contagem limita a precisão da estimativa da cauda.
+Em faixas com todos os snapshots críticos, o bootstrap empírico produz
+IC [100%,100%], o que não demonstra ausência de incerteza populacional.
+Essas faixas são identificadas por bootstrap_degenerate=True no CSV.
+
+As colunas do CSV homônimo de cada PNG contêm os limites das faixas,
+contagens, probabilidades e ICs (panel=a) e as taxas de limiar (panel=b).
+As probabilidades são armazenadas de 0 a 1, e exibidas de 0 a 100%.
+Falsas ativações usam os snapshots não críticos como denominador;
+detecção e não detecção usam os críticos; sinalização total usa todos.
+
+Reprodução: executar ../figura7_tcc.py --one-degree-bins.
+As fontes foram apenas lidas, com SHA256 conferido antes/depois.

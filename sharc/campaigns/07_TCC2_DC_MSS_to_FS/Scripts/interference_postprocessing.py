@@ -12,6 +12,11 @@ import re
 import numpy as np
 import yaml
 
+try:
+    from isal.igzip import open as open_gzip
+except ImportError:
+    open_gzip = gzip.open
+
 CAMPAIGN = Path(__file__).resolve().parents[1]
 HO = [5, 10, 15, 20, 25, 30]
 PBO = list(range(10, 101, 10))
@@ -44,7 +49,7 @@ def inventory(roots):
 
 def read_gzip_csv(path):
     # Read through EOF: CRC/truncation errors must not masquerade as complete data.
-    with gzip.open(path, 'rt', encoding='utf-8-sig', newline='') as stream:
+    with open_gzip(path, 'rt', encoding='utf-8-sig', newline='') as stream:
         yield from csv.DictReader(stream)
 
 

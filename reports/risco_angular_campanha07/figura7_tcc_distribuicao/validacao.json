@@ -1,0 +1,77 @@
+{
+  "sources_sha256": {
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\observacoes.csv": "31e62d3baf537e1aaf75c909ed719bf7b709d55791d1ccbb1d28bdc7f705ca2b",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\figura7_tcc_faixas_1grau\\figura7_tcc_340km.csv": "de0e3d4db2f66fd913f86b43b3a49e790dfd4f71599e6f2f45ff03b65004652b",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\figura7_tcc_faixas_1grau\\figura7_tcc_525km.csv": "de4b75f316d88e6c5805020e9c23b02fcf122a4d35688ee0dff9edc6ea87dfda"
+  },
+  "checks": [
+    {
+      "altitude_km": 340,
+      "fs_height_m": 20,
+      "lf_pct": 20,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 3
+    },
+    {
+      "altitude_km": 340,
+      "fs_height_m": 20,
+      "lf_pct": 50,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 3
+    },
+    {
+      "altitude_km": 340,
+      "fs_height_m": 40,
+      "lf_pct": 20,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 3
+    },
+    {
+      "altitude_km": 340,
+      "fs_height_m": 40,
+      "lf_pct": 50,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 3
+    },
+    {
+      "altitude_km": 525,
+      "fs_height_m": 20,
+      "lf_pct": 20,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 1
+    },
+    {
+      "altitude_km": 525,
+      "fs_height_m": 20,
+      "lf_pct": 50,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 1
+    },
+    {
+      "altitude_km": 525,
+      "fs_height_m": 40,
+      "lf_pct": 20,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 1
+    },
+    {
+      "altitude_km": 525,
+      "fs_height_m": 40,
+      "lf_pct": 50,
+      "n": 5000,
+      "frequency_sum_pct": 100.0,
+      "zero_bins": 1
+    }
+  ],
+  "unchanged_sources": true,
+  "bootstrap": "Existing conditional-risk estimates retained, not recomputed",
+  "frequency": "100*n_in_bin/5000, independently checked against evaluation observations",
+  "empty_bins": "frequency_pct=0, conditional risk remains missing"
+}

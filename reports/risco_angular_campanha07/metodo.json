@@ -1,0 +1,13 @@
+{
+  "split_seed": 20261120,
+  "bootstrap_seed": 20260727,
+  "bootstrap_resamples": 10000,
+  "independent_seed_groups": 10000,
+  "selection_seed_groups": 5000,
+  "evaluation_seed_groups": 5000,
+  "rows": 80000,
+  "threshold_grid_step_deg": 0.1,
+  "criterion": "max equal-scenario macro(TPR-FPR) on selection only",
+  "bootstrap": "resample evaluation snapshots; shared seed draws across scenarios; fixed selected threshold",
+  "warning": "Internal exploratory holdout, not external operational validation"
+}

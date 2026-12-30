@@ -129,6 +129,9 @@ def fspl_figure(out, cfg, minimum_elevation=5):
     ax.xaxis.set_minor_locator(MultipleLocator(5))
     ax.yaxis.set_major_locator(MultipleLocator(4))
     ax.yaxis.set_minor_locator(MultipleLocator(1))
+    ax.tick_params(which="both", direction="in", top=True, right=True)
+    ax.tick_params(which="major", length=5)
+    ax.tick_params(which="minor", length=3)
     ax.set_axisbelow(True)
     ax.grid(which="major", color="#d9e0e4", lw=.8)
     ax.grid(which="minor", color="#edf0f2", lw=.5)
@@ -141,7 +144,9 @@ def fspl_figure(out, cfg, minimum_elevation=5):
     ax.annotate("Z\u00eanite", xy=(90, samples[-1]["fspl_db"]), xytext=(79, 158),
                 fontsize=14, color=INK, arrowprops=dict(arrowstyle="-", color=GRAY, lw=.8))
     for spine in ax.spines.values():
+        spine.set_visible(True)
         spine.set_color(INK)
+        spine.set_linewidth(1.1)
     fig.text(.535, .045,
              "5\u00b0 e 32\u00b0: refer\u00eancias geom\u00e9tricas do DC-MSS-IMT,\n"
              "n\u00e3o limiares universais de recep\u00e7\u00e3o do FS.",
@@ -252,17 +257,19 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=ROOT / "figuras")
     parser.add_argument("--horizon-only", action="store_true",
                         help="Generate only the additional 0-90 degree FSPL figure")
+    parser.add_argument("--fspl-only", action="store_true",
+                        help="Preserve the separate interference-aggregation diagram")
     args = parser.parse_args()
     out = args.output_dir
     out.mkdir(parents=True, exist_ok=True)
     before = {str(p.relative_to(ROOT)): sha(p) for p in SOURCES}
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 16,
+    plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 16,
                          "axes.labelsize": 18, "text.color": INK,
                          "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
-                         "mathtext.fontset": "dejavusans", "pdf.fonttype": 42, "ps.fonttype": 42})
+                         "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42, "ps.fonttype": 42})
     report = {"fspl": fspl_figure(out, cfg, minimum_elevation=0 if args.horizon_only else 5)}
-    if not args.horizon_only:
+    if not args.horizon_only and not args.fspl_only:
         report["aggregation"] = aggregation_figure(out)
     assert before == {str(p.relative_to(ROOT)): sha(p) for p in SOURCES}
     report.update(source_sha256=before, script_sha256=sha(Path(__file__)),

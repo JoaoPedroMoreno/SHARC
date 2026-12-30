@@ -1,0 +1,46 @@
+ANALISE PAREADA DOS GRUPOS
+
+88 configuracoes de mitigacao completas, 1000 snapshots cada. Outputs originais preservados.
+Grupo definido em cada configuracao: reassigned para HO; power_backoff_db > 0 para PBO.
+Mesma mascara aplicada ao baseline e ao tratamento; somente UEs ativos e atendidos originalmente.
+Grupos variam entre configuracoes. Referencia pontilhada e especifica dos integrantes de cada grupo.
+Comparacao pareada ocorre dentro de cada ponto. Tendencias ao longo da varredura tambem refletem mudanca de composicao do grupo.
+Grupos afetados por PBO e HO sao diferentes; comparar suas taxas nao isola um efeito causal das estrategias sobre uma populacao identica.
+Nao ha grupo afetado em D_border=0/HO0; a referencia e mostrada em cada configuracao, nao como um grupo artificial em zero.
+Contagem e de registros usuario-snapshot; nao representa pessoas persistentes no tempo.
+P5 e mediana: inversa da CDF empirica agrupando registros. Outage: SINR < -6 dB.
+EE e a proxy exportada pelo SHARC, com seu proprio mapeamento e corte; esse mapeamento nao foi alterado para o limiar de outage -6 dB.
+P5 de EE igual a zero indica massa de pelo menos 5% em zero no modelo; nao implica que todos os integrantes perderam atendimento.
+Delta = estatistica depois menos estatistica antes nos mesmos integrantes; outage em pontos percentuais.
+IC95%: 10000 reamostragens dos 1000 snapshots com reposicao, seed 20260727; mesmos pesos antes/depois.
+Usuarios do snapshot preservados conjuntamente. Limites 2.5/97.5; IC pontuais, sem correcao multipla.
+Zero outages observados podem produzir IC bootstrap [0,0]; nao prova risco populacional nulo.
+FS40 usa baseline FS20 com populacao e desempenho inicial conferidos pelos hashes.
+Comparacao FS40/FS20 e descritiva: os conjuntos reassociados podem diferir; nao e efeito causal isolado da altura.
+Figura global reaproveita metricas e IC anteriores, somente FS20 para sintese; nao recalculada.
+
+DIFERENCAS FS40 MENOS FS20 (maior valor absoluto, grupos e limites HO):
+p5_se_bps_hz: -0.009223; 525 km LF20 HO25 afetados.
+outage_pct: +0.061996; 525 km LF20 HO25 afetados.
+p5_sinr_db: -0.080119; 525 km LF20 HO25 afetados.
+median_se_bps_hz: -0.028613; 340 km LF20 HO5 afetados.
+Relevancia depende da escala e do contexto: diferencas acima sao descritivas, nao testes pareados de efeito FS40 vs FS20.
+
+RESULTADOS DIRETAMENTE AFETADOS NOS LIMITES MAXIMOS:
+ altitude_km  lf_pct     mode       metric  user_snapshot_records   before     after     delta  delta_low  delta_high
+         340      20     HO30 p5_se_bps_hz                   4971 0.692789  0.634104 -0.058685  -0.088029   -0.030113
+         340      20     HO30   outage_pct                   4971 0.040233  0.000000 -0.040233  -0.104562    0.000000
+         340      20 PBO100km p5_se_bps_hz                  27789 0.765099  0.370601 -0.394497  -0.411947   -0.376838
+         340      20 PBO100km   outage_pct                  27789 0.017993  3.083954  3.065961   2.855518    3.276573
+         340      50     HO30 p5_se_bps_hz                  19043 0.475035  0.439618 -0.035417  -0.042979   -0.029023
+         340      50     HO30   outage_pct                  19043 0.131282  0.068267 -0.063015  -0.122504   -0.005210
+         340      50 PBO100km p5_se_bps_hz                  69694 0.489413  0.157541 -0.331872  -0.337249   -0.326235
+         340      50 PBO100km   outage_pct                  69694 0.136310  8.894596  8.758286   8.538057    8.973309
+         525      20     HO30 p5_se_bps_hz                   3969 0.689665  0.650521 -0.039144  -0.056949   -0.010303
+         525      20     HO30   outage_pct                   3969 0.151172  0.025195 -0.125976  -0.244445   -0.025799
+         525      20 PBO100km p5_se_bps_hz                  11521 0.736319  0.253783 -0.482536  -0.509554   -0.452391
+         525      20 PBO100km   outage_pct                  11521 0.078118  5.121083  5.042965   4.639622    5.457565
+         525      50     HO30 p5_se_bps_hz                  10221 0.454709  0.441249 -0.013460  -0.022131   -0.006339
+         525      50     HO30   outage_pct                  10221 0.264162  0.097838 -0.166324  -0.278387   -0.060119
+         525      50 PBO100km p5_se_bps_hz                  28763 0.483668  0.000000 -0.483668  -0.488890   -0.368288
+         525      50 PBO100km   outage_pct                  28763 0.229461 14.782881 14.553419  14.148913   14.970187

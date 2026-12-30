@@ -1,0 +1,33 @@
+{
+  "sources_sha256": {
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\sensibilidade_limiar.csv": "3918a0857880fefad0668ffd42ea30846803beadf4d8c5ee13afc61e093f7ed0",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\limiares_candidatos.csv": "8e40000cc9862e13a81198a07d77b406408535c21ff10da737f64e7eb4518c7f",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_340km.csv": "b9abdb7f739d8bd01784e326801ff9cde557b3b0d8ee1ddca4d6663da43236b3",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_340km_por_cenario.csv": "9dd2255e1d3bfdda844c3ed2b2a01b8447fede9821dbc3b557d7d7421b4619f7",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_525km.csv": "1cb84ce67c5eb495a14691a1cc043331e7ec0c13c2c34041ca0071dbac4f6975",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_525km_por_cenario.csv": "1c75b5ea568eab31e9a1902eabd522bd8a830ec28780228cb5339255e45febc7"
+  },
+  "sample": "5000 evaluation snapshots per scenario",
+  "panel_a": "Equal-weight mean of four LF/FS scenario risks, Q1-Q3 across scenarios, pointwise CP intervals adjusted alpha/4 as in PIBIC; not bootstrap",
+  "panel_b": "Equal-weight mean of four scenario rates at each threshold; candidates unchanged from selection sample",
+  "limitation": "Macro averages hide LF heterogeneity; descriptive figures, not operational validation",
+  "tails": [
+    {
+      "altitude_km": 340,
+      "bin_left_deg": 12.680377975573828,
+      "bin_right_deg": 16.407921176618512,
+      "n": 2000,
+      "critical": 1022,
+      "balanced_risk": 0.5109940439761759
+    },
+    {
+      "altitude_km": 525,
+      "bin_left_deg": 16.48631143220026,
+      "bin_right_deg": 18.141041090150985,
+      "n": 2000,
+      "critical": 852,
+      "balanced_risk": 0.426
+    }
+  ],
+  "unchanged_sources": true
+}

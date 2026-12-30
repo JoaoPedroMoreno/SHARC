@@ -1,0 +1,23 @@
+REVISAO VISUAL V2
+
+Pasta independente: preserva as figuras originais e a primeira revisao.
+Todos os nove graficos foram regenerados com os mesmos dados e composicao.
+O script e tools/generate_tcc_context_figures_v2.py, que reutiliza
+tools/generate_tcc_context_figures.py para leitura e composicao dos PDFs.
+
+Os contextos agora usam o satelite de latincom_visual_style e o mesmo asset
+fs_horizontal_north das figuras geometricas do TCC, em vez de pictogramas
+lineares novos. LF e PBO usam miniaturas da malha de hexagonos; no PBO a
+faixa proxima a fronteira permanece atendida, com reducao de potencia.
+
+A figura integrada tem tres satelites, celulas ativas na malha continua,
+fronteira curva e receptor FS no mesmo plano, com apontamento horizontal.
+O eixo de servico aponta para o centro da celula, separado da posicao UE.
+As contribuicoes individuais aparecem em colunas antes da soma em mW.
+O teste e sobre a INR do snapshot, nunca sobre INR20%.
+
+PNG: 400 dpi. PDF/SVG: textos e linhas vetoriais, com os modelos de hardware
+rasterizados de alta resolucao ja usados no projeto. Nao sao 100% vetoriais.
+mapa_arquivos_e_parametros.csv lista os nove pares e os parametros conferidos.
+validacao_fontes.json registra verificacao SHA256 das fontes preservadas.
+prancha_contexto.png mostra o conjunto; previas/ contem versoes menores.

@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_links.delta.jsonl.gz": {
+      "bytes": 2064063112,
+      "mtime_ns": 1794723572439933300
+    },
+    "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_snapshots.csv.gz": {
+      "bytes": 2254308,
+      "mtime_ns": 1794723572614945000
+    },
+    "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_executed_config.yaml": {
+      "bytes": 4904,
+      "mtime_ns": 1794672290167366400
+    },
+    "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_manifest.json": {
+      "bytes": 200139,
+      "mtime_ns": 1794723572620462100
+    }
+  },
+  "total_snapshots": 10000,
+  "critical_snapshots": 3837,
+  "sha256": "14e1bb3973bb80aa9950e415df116eb177b9444bf7d947d3103428ec13d6ebf8",
+  "seconds": 266.469000000041
+}

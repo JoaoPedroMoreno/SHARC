@@ -1,0 +1,44 @@
+{
+  "source": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\Scripts\\base_input.yaml",
+  "distance_km": 50,
+  "power_backoff_db": 10,
+  "seed": 838,
+  "altitude_km": 340.0,
+  "cell_radius_m": 25803,
+  "service_countries": [
+    "Argentina",
+    "Bolivia",
+    "Brazil",
+    "Chile",
+    "Colombia",
+    "Ecuador",
+    "Peru",
+    "Uruguay",
+    "Venezuela",
+    "Guyana",
+    "Suriname"
+  ],
+  "selection": "Exact SHARC center containment, first zone takes precedence.",
+  "all_grid_cells": 10079,
+  "all_pbo_cells": 92,
+  "map_cells": 2459,
+  "illustrative_grid": true,
+  "activity_filter": false,
+  "measure": [
+    [
+      -54.29295956075452,
+      -24.02101409271073
+    ],
+    [
+      -53.84327884009471,
+      -23.839621396765935
+    ]
+  ],
+  "rendered_footprints_clipped_to_service": true,
+  "validations": {
+    "grid_matches_sharc": true,
+    "no_centers_in_paraguay": true,
+    "pbo_only_external_to_paraguay": true,
+    "zero_distance_no_pbo": true
+  }
+}

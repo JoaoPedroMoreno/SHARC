@@ -1,0 +1,19 @@
+{
+  "sources_sha256": {
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\observacoes.csv": "31e62d3baf537e1aaf75c909ed719bf7b709d55791d1ccbb1d28bdc7f705ca2b",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\sensibilidade_limiar.csv": "3918a0857880fefad0668ffd42ea30846803beadf4d8c5ee13afc61e093f7ed0",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\limiares_candidatos.csv": "8e40000cc9862e13a81198a07d77b406408535c21ff10da737f64e7eb4518c7f",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\metricas_por_cenario.csv": "ed7d4eecfd7ad9b0de042e97e3a90f087b6090cea46068095386cc73cf6552e5"
+  },
+  "bootstrap_seed": 20260727,
+  "bootstrap_resamples": 10000,
+  "bin_method": "fixed one-degree bins [5,6), ... [19,20); no data outside this domain; empty bins have NaN risk, never zero",
+  "population": "initial active beams; one minimum RX off-axis angle per snapshot",
+  "critical": "initial INR > -6 dB",
+  "partition": "evaluation only (5000 snapshots per scenario)",
+  "confidence": "pointwise percentile bootstrap 2.5/97.5, fixed bins; paired seed resampling across conditions",
+  "caveat": "Descriptive refinement after examining the previous figure. Pointwise bootstrap CIs, not simultaneous. Sparse tail bins have greater uncertainty. Thresholds and evaluation population unchanged.",
+  "threshold_caveat": "Candidates were fixed previously on disjoint selection snapshots. No candidate is adjusted here.",
+  "missing": "No new Monte Carlo simulations, no inferred INR or angle values",
+  "source_files_unchanged": true
+}

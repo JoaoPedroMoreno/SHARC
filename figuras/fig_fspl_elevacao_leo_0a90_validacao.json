@@ -81,8 +81,8 @@
     "sharc\\propagation\\propagation_free_space.py": "d1bd278302275c6e9eb7d6ebaf124a4dee874a422879c5decbdce92e13f8e066",
     "sharc\\cochannel_handover.py": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6"
   },
-  "script_sha256": "c7bbc66c5e591be59a308ff9aa2504c9832c6ccbc29c7cfec312ede6af089c00",
-  "git_commit": "42de3d72330329f248cf6d7556158724c70668ee",
+  "script_sha256": "e40cf2fe198a893f0842057a4f4a77857dbd5f4944fc60616b1904c0d8488ac2",
+  "git_commit": "d6a13e2d67859ca5e5f5a8a1960aa67770954c33",
   "numpy": "1.26.4",
   "matplotlib": "3.8.3",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",

@@ -1,0 +1,49 @@
+GUIA DOS GRAFICOS
+
+Todos os PNGs: mesma pasta pngs. Dados de cada figura: pngs/csvs, mesmo nome.
+Arquivos sem P5 no nome das CDFs mostram a distribuicao completa; com P5 mostram a ampliacao da cauda inferior.
+cdf_SINR/SNR_FS*: referencia, PBO100, HO5 e HO30 (nomes em minusculas).
+cdf_*_varredura*: todos os limites/distancias simulados.
+eficiencia_espectral_*: P5 e mediana; x=0 e referencia. Faixas sao IC95%.
+variacao_eficiencia_espectral_*: diferencas pareadas em relacao a referencia.
+outage_*: painel superior compara com 5%; inferior amplia os valores observados.
+impacto_delta_*: CDFs das variacoes individuais para PBO100 e HO30, separando afetados e nao afetados.
+impacto_medio_*: medias das variacoes individuais em toda a varredura, com IC95%.
+compromisso_*: margem FS da campanha07 versus delta P5 de EE da campanha08. Inclui quatro margens com menos de 10000 snapshots, usando seus IC existentes e numeros reais de snapshots no CSV.
+
+Reproducao (Python com NumPy, pandas, PyYAML e Matplotlib; isal opcional):
+  python -B analisar.py
+  python -B graficos.py
+  python -B test_estatistica.py
+O cache e verificado contra tamanho/mtime dos arquivos de origem; remove-lo exige apenas recalcular o pos-processamento, nunca simular.
+
+FIGURAS GERADAS:
+cdf_sinr_FS20.png
+cdf_sinr_FS40.png
+cdf_sinr_HO_varredura_FS20.png
+cdf_sinr_HO_varredura_FS40.png
+cdf_sinr_P5_FS20.png
+cdf_sinr_P5_FS40.png
+cdf_sinr_PBO_varredura_FS20.png
+cdf_snr_FS20.png
+cdf_snr_FS40.png
+cdf_snr_HO_varredura_FS20.png
+cdf_snr_HO_varredura_FS40.png
+cdf_snr_P5_FS20.png
+cdf_snr_P5_FS40.png
+cdf_snr_PBO_varredura_FS20.png
+compromisso_protecao_desempenho_FS20.png
+compromisso_protecao_desempenho_FS40.png
+eficiencia_espectral_HO.png
+eficiencia_espectral_PBO.png
+impacto_delta_sinr_FS20.png
+impacto_delta_sinr_FS40.png
+impacto_delta_snr_FS20.png
+impacto_delta_snr_FS40.png
+impacto_medio_HO_FS20.png
+impacto_medio_HO_FS40.png
+impacto_medio_PBO_FS20.png
+outage_HO.png
+outage_PBO.png
+variacao_eficiencia_espectral_HO.png
+variacao_eficiencia_espectral_PBO.png

@@ -1,0 +1,24 @@
+{
+  "configurations": 92,
+  "pngs": 29,
+  "matching_csvs": 29,
+  "snapshots_per_configuration": 1000,
+  "bootstrap_replicates": 10000,
+  "source_metadata_unchanged": true,
+  "paired_cohorts_verified": true,
+  "tradeoff_included_points": 136,
+  "tradeoff_complete_points": 132,
+  "tradeoff_included_partial_points": 4,
+  "tradeoff_omitted_points": 0,
+  "cohort_service_lost_records": 0,
+  "max_outage_pct": 0.7289316496654168,
+  "max_outage_upper_ci_pct": 0.7476322289710368,
+  "numerical_checks": "PASS",
+  "contact_sheets": [
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\contato_1.png",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\contato_2.png",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\contato_3.png",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\contato_4.png",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\contato_5.png"
+  ]
+}

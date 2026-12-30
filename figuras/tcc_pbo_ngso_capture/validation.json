@@ -1,0 +1,121 @@
+{
+  "source": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\Scripts\\base_input.yaml",
+  "distance_km": 50,
+  "power_backoff_db": 10,
+  "seed": 838,
+  "altitude_km": 340,
+  "cell_radius_m": 25803,
+  "service_countries": [
+    "Argentina",
+    "Bolivia",
+    "Brazil",
+    "Chile",
+    "Colombia",
+    "Ecuador",
+    "Peru",
+    "Uruguay",
+    "Venezuela",
+    "Guyana",
+    "Suriname"
+  ],
+  "selection": "Exact SHARC center containment, first zone takes precedence.",
+  "all_grid_cells": 10079,
+  "all_pbo_cells": 92,
+  "map_cells": 2459,
+  "illustrative_grid": true,
+  "activity_filter": false,
+  "measure": [
+    [
+      -54.29295956075452,
+      -24.02101409271073
+    ],
+    [
+      -53.84327884009471,
+      -23.839621396765935
+    ]
+  ],
+  "rendered_footprints_clipped_to_service": true,
+  "validations": {
+    "grid_matches_sharc": true,
+    "no_centers_in_paraguay": true,
+    "pbo_only_external_to_paraguay": true,
+    "zero_distance_no_pbo": true
+  },
+  "layerCounts": {
+    "cells": 2459,
+    "eligible": 92,
+    "renderedPolygons": 2492,
+    "originalEntitiesHidden": true
+  },
+  "tilesLoaded": true,
+  "errors": [],
+  "legendFits": true,
+  "nativeFrontend": "sharc/satellite/ngso/frontend",
+  "campaignAndFrontendUnmodified": true,
+  "noActivityFilter": true,
+  "satellitesAndBeamsHidden": true,
+  "dimensions": [
+    3200,
+    2000
+  ],
+  "views": [
+    {
+      "name": "regional",
+      "width": 1600,
+      "height": 1000,
+      "bounds": [
+        -66.5,
+        -30.2,
+        -50.3,
+        -17.7
+      ],
+      "labels": [
+        [
+          "PARAGUAI",
+          -59.2,
+          -23.5
+        ],
+        [
+          "BRASIL",
+          -56.5,
+          -18.5
+        ],
+        [
+          "BOLÍVIA",
+          -63.3,
+          -19
+        ],
+        [
+          "ARGENTINA",
+          -62.8,
+          -27.5
+        ]
+      ]
+    },
+    {
+      "name": "detail",
+      "width": 640,
+      "height": 640,
+      "bounds": [
+        -57.2,
+        -25.8,
+        -53.6,
+        -22.2
+      ],
+      "labels": []
+    }
+  ],
+  "anchor": {
+    "x": 1023.0043697882736,
+    "y": 507.0042772765251,
+    "r": 72
+  },
+  "colors": {
+    "nominal": "#ffc928",
+    "pbo": "#ffffff",
+    "bandEdge": "#60d8f7"
+  },
+  "countryBordersHighlighted": true,
+  "credits": "Upgrade for commercial use.Data attribution",
+  "output": "C:\\GitHub\\SHARC\\figuras\\fig_mapa_pbo_geografico_ngso.png"
+}

@@ -17,9 +17,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT))
-from sharc.support.tcc2_detailed_records import read_detailed_rows
+from sharc.support.tcc2_detailed_records import COMMON, FORMAT, read_detailed_rows
 from interference_postprocessing import (CAMPAIGN, HO, default_roots, inventory,
-    read_gzip_csv, save_csv, save_figure, style)
+    open_gzip, read_gzip_csv, save_csv, save_figure, style)
+
+try:
+    from orjson import loads as load_json
+except ImportError:
+    load_json = json.loads
 
 ANGLE_FIELDS = ['service_elevation_deg','tx_offaxis_deg','rx_offaxis_deg',
                 'tx_gain_dbi','rx_gain_dbi','path_loss_db','i_link_mw']
@@ -58,6 +63,84 @@ def attach_candidates(folder, events, limit):
     return reasons,evaluated
 
 
+def selected_link_rows(folder, targets, limit):
+    """Decode delta states exactly, emitting only the requested decision links."""
+    path = folder / 'tcc2_links.delta.jsonl.gz'
+    if not path.exists():
+        for row in read_detailed_rows(folder, 'links'):
+            sid = int(row['snapshot_id'])
+            if limit and sid > limit:
+                break
+            if (sid, int(row['step']), int(row['beam_id'])) in targets:
+                yield row
+        return
+    if (folder / 'tcc2_links.csv.gz').exists():
+        raise ValueError('Both full and delta link records exist')
+    by_frame = {}
+    last_needed = {}
+    for sid, step, beam in targets:
+        by_frame.setdefault((sid, step), set()).add(beam)
+        last_needed[sid] = max(last_needed.get(sid, -1), step)
+    common_decoder = json.JSONDecoder()
+    with open_gzip(path, 'rt', encoding='utf-8') as stream:
+        header = json.loads(next(stream))
+        if header.get('format') != FORMAT:
+            raise ValueError('Unexpected detailed-record format')
+        fields = [key for key in header['columns'] if key not in COMMON]
+        beam_column = fields.index('beam_id')
+        state = None
+        previous_snapshot = previous_step = None
+        for line in stream:
+            # The writer puts the common object first. Parse it without materializing
+            # all beam arrays in snapshots that have no requested HO decisions.
+            frame = None
+            if line.startswith('{"common":'):
+                common, _ = common_decoder.raw_decode(line, len('{"common":'))
+            else:
+                frame = load_json(line)
+                common = frame['common']
+            sid, step = int(common['snapshot_id']), int(common['step'])
+            if limit and sid > limit:
+                break
+            snapshot = common['snapshot_id'], common['secondary_seed']
+            if snapshot == previous_snapshot and step <= previous_step:
+                raise ValueError('Non-increasing detailed-record step')
+            if sid % 1000 == 0 and step == 0:
+                print(f'  Links: snapshot {sid}', flush=True)
+            if step > last_needed.get(sid, -1):
+                state = None
+                previous_snapshot, previous_step = snapshot, step
+                continue
+            if frame is None:
+                frame = load_json(line)
+            if frame['reset']:
+                state = frame['rows']
+                if len(state) != frame['count'] or any(len(row) != len(fields) for row in state):
+                    raise ValueError('Invalid full frame')
+                beam_indices = {int(row[beam_column]): i for i, row in enumerate(state)}
+                if len(beam_indices) != len(state):
+                    raise ValueError('Duplicate beam IDs in link frame')
+            else:
+                if state is None or snapshot != previous_snapshot or len(state) != frame['count']:
+                    raise ValueError('Delta without its snapshot base')
+                for index, changes in frame['updates']:
+                    if not 0 <= index < len(state):
+                        raise ValueError('Invalid delta row')
+                    for column, value in changes:
+                        if not 0 <= column < len(fields):
+                            raise ValueError('Invalid delta column')
+                        if column == beam_column and value != state[index][column]:
+                            raise ValueError('Beam identity changed inside a snapshot')
+                        state[index][column] = value
+            for beam in by_frame.get((sid, step), ()):
+                if beam not in beam_indices:
+                    raise ValueError(f'Missing requested beam {sid, step, beam}')
+                row = dict(zip(fields, state[beam_indices[beam]]))
+                row.update(common)
+                yield row
+            previous_snapshot, previous_step = snapshot, step
+
+
 def attach_links(folder, events, limit):
     targets={}
     for (sid,beam),event in events.items():
@@ -66,7 +149,7 @@ def attach_links(folder, events, limit):
         targets[(sid,step-1 if accepted else step,beam)]=(event,'before')
         if accepted: targets[(sid,step,beam)]=(event,'after')
     seen=set()
-    for row in read_detailed_rows(folder,'links'):
+    for row in selected_link_rows(folder, targets, limit):
         sid=int(row['snapshot_id'])
         if limit and sid>limit: break
         key=(sid,int(row['step']),int(row['beam_id']))

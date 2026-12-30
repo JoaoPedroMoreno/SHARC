@@ -1,0 +1,213 @@
+AUDITORIA DA ANALISE GEOMETRICA - CAMPANHA 07
+Data: 27/11/2026
+
+1. ESCOPO E INTEGRIDADE
+
+Foram auditados os oito estados iniciais HO5 finais, antes de qualquer
+mitigacao: 10.000 snapshots por cenario. Nao se duplicaram observacoes pelas
+variantes HO10-HO30. Evento critico: INR inicial > -6 dB, estritamente.
+Indicador: minimo de rx_offaxis_deg entre os enlaces ATIVOS do snapshot.
+
+Os CSVs de geometria foram conferidos por SHA256 contra seus manifests.
+Tamanho/data dos arquivos brutos, IDs, secondary_seed e INR inicial foram
+conferidos novamente nos arquivos finais do disco D. A geometria em
+observacoes.csv coincide com os caches. Erro maximo registrado na reconstrucao
+da INR pela soma das contribuicoes: 2,8422e-14 dB.
+Nao foram executadas simulacoes nem alterados arquivos originais.
+Foi criado somente um novo script de auditoria e este relatorio.
+
+2. AUC POR CENARIO E IC95%
+
+Tabela principal: conjunto reservado de AVALIACAO, 5.000 snapshots por cenario.
+Outros 5.000 foram usados para selecionar sentido e limiar. IC95% recalculado
+com 10.000 reamostragens de snapshots com reposicao, semente 20260727;
+percentis 2,5 e 97,5, limiar/sentido fixados. Resultados reproduzem os CSVs.
+As AUCs avaliam o escore -psi para '<' e +psi para '>', nao apenas um ponto ROC.
+
+km  FS(m) LF(%) Criticos/N  Criticos(%) Regra   AUC       IC95%
+340 20    20     942/5000   18,84       <8,5    0,541708  [0,520593;0,561969]
+340 40    20     930/5000   18,60       <8,5    0,542024  [0,520980;0,562494]
+340 20    50    4436/5000   88,72       <8,5    0,812436  [0,799374;0,825295]
+340 40    50    4393/5000   87,86       <8,5    0,807369  [0,793877;0,820164]
+525 20    20     741/5000   14,82       >11     0,581103  [0,558275;0,603266]
+525 40    20     736/5000   14,72       >11     0,579622  [0,556714;0,601643]
+525 20    50    1921/5000   38,42       >11     0,610496  [0,593854;0,626251]
+525 40    50    1906/5000   38,12       >11     0,610494  [0,593863;0,626380]
+
+No sentido oposto AUC'=1-AUC; IC'=[1-limite_superior;1-limite_inferior].
+Nos 10.000 snapshots completos, as proporcoes criticas, na mesma ordem,
+sao 18,91%;18,71%;89,00%;88,10%;15,30%;15,22%;38,63%;38,37%.
+Nao misturar essas proporcoes completas com taxas da metade de avaliacao.
+
+As AUCs 0,676 e 0,595 estao corretas COMO MEDIAS MACRO, com peso 1/4 para
+cada combinacao LF/altura: 0,675884 e 0,595429. Nao sao AUCs de uma unica
+ROC obtida juntando todos os registros. Estas ultimas seriam 0,577169 e
+0,592726, respectivamente. Nao substituir uma pela outra sem mudar a descricao.
+
+3. FIGURAS 4.4/4.5: POPULACOES E DENOMINADORES
+
+Os numeros citados identificam a versao figura7_ab_pibic, gerada por
+reports/risco_angular_campanha07/figura7_ab_pibic_tcc.py.
+Nao foi localizado o LaTeX atual da Secao 4.2 no repositorio consultado;
+portanto, a correspondencia com a numeracao do TCC depende de confirmar qual
+PNG foi efetivamente incluido. Ha versoes alternativas no mesmo diretorio.
+
+Painel (a), versao PIBIC:
+- Apenas avaliacao: quatro cenarios x 5.000 = 20.000 registros/constelacao.
+- Dez faixas de quantis do angulo, aproximadamente 2.000 registros/faixa.
+- Em cada faixa/cenario: criticos na faixa / snapshots daquele cenario na faixa.
+- Curva: media aritmetica dessas quatro probabilidades, peso igual por cenario.
+- Faixa cinza: Q1-Q3 das quatro probabilidades, NAO intervalo de confianca.
+- Barras: media dos limites Clopper-Pearson por cenario, alpha=0,05/4.
+  Trata-se de construcao conservadora pontual; NAO e bootstrap e nao garante
+  cobertura simultanea da curva inteira. Os limites das faixas sao empiricos.
+- Os 20.000 registros compartilham 5.000 sementes; nao sao 20.000 realizacoes
+  geometricas independentes. A agregacao esconde diferencas grandes entre LF.
+
+Painel (b): para cada cenario, TPR=TP/(TP+FN), FPR=FP/(FP+TN),
+ativacoes=(TP+FP)/N e FNR=FN/(TP+FN). Cada curva e a media das quatro taxas.
+FPR NAO e a proporcao de falsos entre os sinalizados (1-PPV).
+
+No limiar 8,5 graus, 340 km:
+             TP    FP    FN    TN    TPR(%) FPR(%) Ativacoes(%)
+FS20 LF20    568  2208   374  1850    60,30  54,41   55,52
+FS40 LF20    562  2214   368  1856    60,43  54,40   55,52
+FS20 LF50   2731    45  1705   519    61,56   7,98   55,52
+FS40 LF50   2720    56  1673   551    61,92   9,23   55,52
+Media macro                         61,05  31,50   55,52
+Contagens reunidas: TP=6581, FP=4523, FN=4120, TN=4776.
+Taxas reunidas: TPR=61,4989%, FPR=48,6396%, ativacoes=55,52%,
+prevalencia=53,505%. Estas satisfazem a identidade probabilistica usual.
+
+Nao ha erro aritmetico nas tres curvas citadas. O erro seria interpreta-las
+como taxas da mesma matriz de confusao agrupada. Por cenario:
+ A_s = p_s*TPR_s + (1-p_s)*FPR_s.
+A media dos produtos nao equivale ao produto das medias. Inserir as taxas
+macro nessa identidade produz a prevalencia artificial de cerca de 81,3%.
+Isso nao demonstra populacao errada; demonstra mistura de denominadores.
+
+Em 525 km: macro TPR=58,8823%, FPR=45,2714%, ativacoes=49,18%.
+Agrupado: TP=3129, FP=6707, FN=2175, TN=7989;
+TPR=58,9932%, FPR=45,6383%, prevalencia=26,52%, ativacoes=49,18%.
+
+As versoes figura7_tcc_faixas_1grau e figura7_tcc_distribuicao mostram riscos
+por cenario, nao o painel (a) macro descrito acima. Nesta ultima, frequencia
+angular usa N=5.000 por cenario; faixa vazia tem frequencia zero e risco NAO
+estimavel. Nao escrever risco zero onde nao existem observacoes.
+
+4. SELECAO DOS LIMIARES: A ALEGAÇÃO IN-SAMPLE NAO SE CONFIRMOU
+
+analisar.py separa por secondary_seed, com semente 20261120: 5.000 seeds para
+selecao e 5.000 para avaliacao. A mesma seed permanece na mesma particao em
+todos os cenarios. Conferido: nenhuma sobreposicao entre as duas metades.
+Testa ambos os sentidos, grade 0 a 180 graus com passo 0,1 grau.
+Maximiza a media por cenario de J=TPR-FPR apenas na SELECAO.
+Desempate: menor FPR e depois menor limiar.
+Recalculado: 340 '<8,5', J=0,296926; 525 '>11', J=0,161451.
+As curvas com 61,05/31,50/55,52 usam a AVALIACAO, nao a selecao.
+
+Portanto, nao e correto corrigir o texto afirmando que essa versao e toda
+in-sample. A ressalva correta e: avaliacao exploratoria interna em uma unica
+particao, sem validacao externa; ICs condicionais a particao e ao sentido
+selecionado, sem incorporar variabilidade da selecao do limiar. As metricas
+com partition='all' sao descritivas e incluem os dados de selecao, logo nao
+devem ser apresentadas como desempenho fora da amostra. A auditoria do codigo
+nao prova ausencia de escolhas humanas anteriores guiadas pelos mesmos dados.
+
+5. RELACAO INVERSA EM 525 KM: EVIDENCIAS
+
+Comparacao descritiva dos 10.000 snapshots finais de FS20, separados pelo
+limiar ja existente. Colunas: psi_min <=11 / psi_min >11. Exceto proporcoes
+e contagens, os numeros abaixo sao medianas, nao efeitos causais pareados.
+
+Indicador                              LF20                 LF50
+Numero de snapshots                    5098 / 4902          5101 / 4899
+Criticos (%)                           11,95 / 18,79        30,88 / 46,70
+Feixes ativos                          340 / 367            852 / 917
+INR inicial (dB)                       -12,85 / -12,37       -8,29 / -6,81
+psi_RX do maior contribuinte (graus)    85,74 / 107,08        89,54 / 109,25
+psi_TX do maior contribuinte (graus)    14,51 / 10,75          9,37 / 6,15
+G_RX do maior contribuinte (dBi)        -8,787 / -8,787       -8,787 / -8,787
+G_TX do maior contribuinte (dBi)         8,35 / 9,28          11,62 / 16,47
+Fracao do agregado do maior feixe (%)   20,00 / 22,94         15,94 / 32,00
+
+FS40 mostra o mesmo padrao: em LF50, 852/917 feixes, G_TX=11,65/16,47 dBi,
+fracao dominante=15,85/31,83%, INR=-8,38/-6,92 dB.
+Correlacao Spearman entre psi_min e numero de feixes ativos em FS20/525:
+0,571 (LF20) e 0,721 (LF50); com INR: 0,105 e 0,171.
+
+O angulo RX do maior contribuinte coincide com o minimo apenas em 5,74%
+(LF20/FS20) e 1,87% (LF50/FS20) dos snapshots de 525 km; FS40:5,87%/1,88%.
+Isto compara angulos, nao identidade de feixes: varios feixes de um mesmo
+satelite podem compartilhar o angulo RX. A divergencia de angulos demonstra
+que o maior contribuinte nao realiza o minimo nesses outros snapshots.
+
+O YAML executado usa ITU-R F.1245_fs, diametro 2 m e frequencia 2155 MHz.
+Na implementacao D/lambda=14,3667<100; para 48<=psi<180 graus o ganho e
+constante: -3-5*log10(D/lambda)=-8,78678 dBi. Portanto os grandes angulos RX
+dominantes da tabela nao implicam queda adicional de ganho nesse patamar.
+O padrao TX e S.1528-Taylor. O angulo RX minimo nao codifica seu ganho,
+as perdas de propagacao nem a quantidade de transmissores ativos.
+
+Conclusao comprovada: a inversao e fraca, existe dentro dos cenarios de
+525 km (nao apenas por misturar LF/altura), e acompanha mudancas no numero
+de feixes e no ganho TX dominante. Nao significa que a antena FS passe a
+ganhar mais quando o angulo aumenta. Efeito de geometria conjunta e
+composicao dos enlaces e uma interpretacao sustentada por essas associacoes.
+Nao foi isolada a contribuicao causal de ganho TX, numero de feixes e perdas.
+Os caches atuais nao guardam perdas/distancia do feixe dominante nem a
+contribuicao especifica do feixe de menor angulo; para decompor esses termos
+e preciso reler os frames step=0 de tcc2_links.delta.jsonl.gz e agregar
+i_link_mw, path_loss_db, coupling_loss_db e angulos por snapshot/feixe.
+Esses arquivos existem; nao e necessaria campanha nova. Esta auditoria nao
+faz uma decomposicao contrafactual nem atribui a inversao a um unico mecanismo.
+
+6. CORRECOES MINIMAS RECOMENDADAS
+
+A) Incluir a tabela de oito AUCs/ICs da secao 2 deste relatorio.
+B) Manter 0,676/0,595 somente identificados como MEDIA MACRO das AUCs,
+   nao desempenho uniforme nem AUC da mistura. Destacar 340/LF20 ~0,542
+   versus 340/LF50 ~0,81; 525 ~0,58-0,61, discriminacao fraca.
+C) Manter 8,5 e 11 graus como candidatos exploratorios, sentidos < e >.
+   Explicar selecao/avaliacao 50/50 por seed, grade e criterio J.
+D) Solucao mais simples sem redesenhar: manter curvas macro e corrigir
+   legenda/texto: 'Media aritmetica das taxas condicionais dos quatro
+   cenarios LF/altura, calculadas nos 5.000 snapshots de avaliacao por
+   cenario. As curvas nao constituem uma unica matriz de confusao.'
+   Definir FPR como proporcao dos NAO criticos sinalizados.
+E) Se desejar que painel (b) represente literalmente uma unica populacao,
+   reagrupar contagens: 340:61,50/48,64/55,52%;525:58,99/45,64/49,18%.
+   Isso exige atualizar curvas/legendas, nao somente trocar os numeros.
+   Nao foi aplicado; a alternativa D e suficiente e menos invasiva.
+F) Painel (a): explicitar media de riscos condicionais, cinza Q1-Q3 e barras
+   CP conservadoras. Remover qualquer descricao dessas barras como bootstrap.
+   Nao chamar 2.000 registros/faixa de 2.000 geometrias independentes.
+G) Substituir causalidade angular direta por descricao associativa:
+   'Em 525 km, o sentido inverso do indicador e uma associacao empirica fraca.
+   O minimo angular raramente corresponde ao maior contribuinte e nao
+   representa o ganho TX ou a multiplicidade de feixes. Os snapshots acima
+   de 11 graus apresentam mais feixes ativos e maior ganho TX dominante,
+   sem que esta analise estabeleca causalidade isolada.'
+H) Nao afirmar regra operacional validada, garantia de protecao ou eficacia
+   de HO a partir da AUC. Nao exigir estudo novo para concluir esta secao.
+
+7. FONTES E REPRODUCAO
+
+Raiz: C:/GitHub/SHARC/
+reports/risco_angular_campanha07/analisar.py
+  auc_roc: linha 30; bootstrap:65; fontes/particao:87-118;
+  selecao/avaliacao:121-195. Importacao pelo auditor nao executa main.
+reports/risco_angular_campanha07/observacoes.csv
+reports/risco_angular_campanha07/metricas_por_cenario.csv
+reports/risco_angular_campanha07/limiares_candidatos.csv
+reports/risco_angular_campanha07/figura7_ab_pibic_tcc.py (linhas 41-48)
+reports/risco_angular_campanha07/painel_a_pibic_tcc.py (linhas 33-65)
+reports/risco_angular_campanha07/figura7_com_distribuicao.py
+sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/plot_paper_results.py:113-138
+sharc/campaigns/07_TCC2_DC_MSS_to_FS/plots/sintese_artigo/cache/initial_*.json/csv
+sharc/antenna/antenna_f1245_fs.py:87-112
+Brutos: D:/SHARC_outputs/07_TCC2_DC_MSS_to_FS/output_tcc2_SA_noPY_*_HO5_*/
+  tcc2_snapshots.csv.gz; tcc2_links.delta.jsonl.gz; tcc2_executed_config.yaml.
+Os nomes completos de cada fonte constam nos oito manifests initial_*.json.
+Auditor novo: reports/auditoria_geometrica_20261127.py (somente leitura;
+recalcula AUCs, bootstrap, selecao e estatisticas, imprime resultados).

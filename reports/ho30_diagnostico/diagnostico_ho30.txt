@@ -1,0 +1,201 @@
+DIAGNOSTICO DO HO30 - CAMPANHA 07
+FS20 m, LF50%. Somente saidas existentes. Nenhuma simulacao executada.
+
+METODO
+Snapshot critico inicial: INR antes > -6 dB. Recuperado: INR final <= -6 dB.
+INR20%: observacao de ordem ceil(0.8*N), na amostra completa de 10000 snapshots.
+Reducao individual: i_antes-i_depois [mW] e 10*log10(i_antes/i_depois) [dB].
+Reducao agregada: INR_antes-INR_depois. Nao somar reducoes individuais em dB.
+P5/P25/P50/P75/P95 abaixo descrevem distribuicoes; nao sao intervalos de confianca.
+Quantis descritivos usam interpolacao linear; INR20% usa a estatistica de ordem acima.
+Potencias individuais posteriores sao as alternativas selecionadas registradas nos eventos,
+conferidas com candidatos. O erro salvo entre previsao e recalculo fisico foi zero.
+Medianas de potencias antes/depois sao marginais. Sua diferenca nao e a mediana da reducao pareada.
+Estados iniciais conferidos por IDs, seeds, hashes de realizacao e dos enlaces com baseline/HO5.
+Concentracao top3: extracao anterior dos links HO5 com SHA256 e arquivos-fonte validados,
+associada ao HO30 somente apos confirmar igualdade do estado inicial.
+
+CENARIO 525 km
+Fonte: D:\SHARC_outputs\07_TCC2_DC_MSS_to_FS\output_tcc2_SA_noPY_525km_FS20m_LF50_Azi90_HO30_2026-11-13_01
+Snapshots totais: 10000. Criticos iniciais: 3863.
+Criticos com troca: 3863; sem troca: 0.
+Trocas aceitas: 101972. Feixes examinados: 107783.
+Recuperados: 342 (8.8532% dos criticos).
+Excedencia inicial/final: 38.63% / 35.21%.
+INR20% antes/depois: 0.962647160 / 0.363151934 dB.
+Reducao INR20%: 0.599495227 dB.
+Margem antes/depois: -6.962647160 / -6.363151934 dB.
+
+Trocas por snapshot critico: quantidade : frequencia
+  1: 117, 2: 50, 3: 38, 4: 20, 5: 14, 6: 16, 7: 7, 8: 14, 9: 7, 10: 3, 11: 4, 12: 2, 13: 5, 14: 4, 15: 5, 16: 4, 17: 7, 18: 3, 19: 2, 20: 5, 21: 1, 22: 1, 23: 4, 24: 21, 25: 42, 26: 158, 27: 487, 28: 929, 29: 1246, 30: 647
+Resumo: {"n": 3863, "mean": 26.397100698938647, "min": 1.0, "p05": 3.0, "p25": 27.0, "p50": 28.0, "p75": 29.0, "p95": 30.0, "max": 30.0}
+Paradas: {"SEARCH_EXHAUSTED": 2874, "ACCEPTED_LIMIT": 647, "PROTECTION_REACHED": 342}
+SEARCH_EXHAUSTED significa esgotamento dos top30 iniciais, nao de todos os feixes ativos.
+ACCEPTED_LIMIT conta somente paradas por limite. Uma troca numero 30 pode tambem atingir protecao.
+
+REDUCOES AGREGADAS NOS SNAPSHOTS CRITICOS [dB]
+{"n": 3863, "mean": 1.2787224646548474, "min": 0.05983795965252625, "p05": 0.2110963147603286, "p25": 0.4627982454963445, "p50": 0.9345791352618562, "p75": 1.963281018079762, "p95": 3.2139055083362913, "max": 4.382994428236842}
+Sem trocas: nenhum snapshot critico neste cenario.
+Reducao relativa [%]: {"n": 3863, "mean": 23.693371786349534, "min": 1.3683714441842243, "p05": 4.744432474956472, "p25": 10.10817948345587, "p50": 19.361565758993184, "p75": 36.368538500434134, "p95": 52.28999625597447, "max": 63.54974615329668}
+
+CONTRIBUICOES DOS FEIXES COM TROCAS ACEITAS
+current_i_linear_mw: {"n": 101972, "mean": 1.4336974294814948e-11, "min": 1.196330597294377e-13, "p05": 1.8093679741518537e-13, "p25": 2.4261958119591634e-13, "p50": 3.3239818435673835e-13, "p75": 5.884014460817412e-13, "p95": 5.415776934757781e-12, "max": 2.8936951187957092e-09}
+selected_i_linear_mw: {"n": 101972, "mean": 8.659619614801319e-12, "min": 5.217140373799984e-25, "p05": 5.33844612575977e-17, "p25": 1.7337693705401809e-15, "p50": 1.0381788634960787e-14, "p75": 4.679245923950049e-14, "p95": 6.710313732599136e-13, "max": 1.3563713568831954e-09}
+before_dbm: {"n": 101972, "mean": -122.74522365715967, "min": -129.22148789627977, "p05": -127.42473101078383, "p25": -126.15074151289917, "p50": -124.78341357112947, "p75": -122.30326268643945, "p95": -112.66339235433323, "max": -85.38547228296358}
+after_dbm: {"n": 101972, "mean": -140.41425711738813, "min": -242.82567477874792, "p05": -162.7258513571369, "p25": -147.61008674566665, "p50": -139.83727817271702, "p75": -133.29824129336336, "p95": -121.7325717643801, "max": -88.67621389993124}
+individual_reduction_mw: {"n": 101972, "mean": 5.6773546800136294e-12, "min": 1.419630821179147e-16, "p05": 1.501338012808419e-13, "p25": 2.2048653369545166e-13, "p50": 3.04426025306173e-13, "p75": 5.359030876941834e-13, "p95": 4.579159739571667e-12, "max": 1.5373237619125138e-09}
+individual_reduction_db: {"n": 101972, "mean": 17.669033460228444, "min": 0.0007907631194466946, "p05": 2.501918781554696, "p25": 10.092474431705302, "p50": 15.741896123775652, "p75": 23.45038944826699, "p95": 38.464862282951295, "max": 128.89634785625714}
+individual_reduction_pct: {"n": 101972, "mean": 89.66353501679191, "min": 0.018206336154713565, "p05": 43.79070712043341, "p25": 90.21067928821387, "p50": 97.33430542443458, "p75": 99.54818457343771, "p95": 99.98575987581984, "max": 99.99999999998711}
+fraction_before_pct: {"n": 101972, "mean": 2.315243725801958, "min": 0.011962023946382664, "p05": 0.03943417395426638, "p25": 0.06538940633777272, "p50": 0.12208972288375941, "p75": 0.314152766751497, "p95": 2.281103565621668, "max": 98.50524034878667}
+aggregate_reduction_db: {"n": 101972, "mean": 0.04844177696781151, "min": 6.50953140279853e-06, "p05": 0.0014520270047214013, "p25": 0.0025714988318374377, "p50": 0.0047863082792005684, "p75": 0.012290993258275758, "p95": 0.08892721060428967, "max": 4.266474010897824}
+
+TOP1, TOP2 E TOP3 (POSICAO INICIAL)
+Decisoes: {"1": {"examined": 3863, "unexamined": 0, "reasons": {"ACCEPTED": 2284, "BELOW_MIN_REDUCTION": 1579}}, "2": {"examined": 3795, "unexamined": 68, "reasons": {"ACCEPTED": 2874, "BELOW_MIN_REDUCTION": 921}}, "3": {"examined": 3741, "unexamined": 122, "reasons": {"ACCEPTED": 3485, "BELOW_MIN_REDUCTION": 256}}}
+Top3 concentracao inicial [%]: {"n": 3863, "mean": 86.79094170138538, "min": 24.89550620667981, "p05": 63.34215615601966, "p25": 81.2359878164417, "p50": 91.15921163501972, "p75": 95.1573259861313, "p95": 97.1353998811944, "max": 99.04549562404904}
+Reducoes dos top3 divididas pela interferencia agregada inicial [%]:
+{"n": 3863, "mean": 19.548738561172243, "min": 0.0, "p05": 1.218455075744015, "p25": 4.225750701235098, "p50": 13.638474786116001, "p75": 33.977836074001715, "p95": 50.654696499459774, "max": 62.91110746232493}
+Top1, trocas aceitas: {"current_i_linear_mw": {"n": 2284, "mean": 5.915211227310669e-10, "min": 8.380937011824822e-12, "p05": 7.972648191385854e-11, "p25": 3.63044664486724e-10, "p50": 5.627295553067003e-10, "p75": 8.152922366316718e-10, "p95": 1.1532066171346964e-09, "max": 2.8936951187957084e-09}, "selected_i_linear_mw": {"n": 2284, "mean": 3.749170792116795e-10, "min": 4.160261514063667e-15, "p05": 4.371316073552773e-11, "p25": 3.064520830987668e-10, "p50": 4.0995028894707845e-10, "p75": 4.757509250643827e-10, "p95": 5.853508353801092e-10, "max": 1.3563713568831952e-09}, "before_dbm": {"n": 2284, "mean": -93.27221457144749, "min": -110.76707423336823, "p05": -100.98399656402997, "p25": -94.4004005346277, "p50": -92.49700278940247, "p75": -90.8868677441463, "p95": -89.3809287650701, "max": -85.38547228296358}, "after_dbm": {"n": 2284, "mean": -95.16440320830931, "min": -143.80879368761458, "p05": -103.59387864280204, "p25": -95.13637425131972, "p50": -93.87268817468008, "p75": -93.22620363676218, "p95": -92.32583800202038, "max": -88.67621389993124}, "individual_reduction_db": {"n": 2284, "mean": 1.8921886368618266, "min": 0.0013046023618558, "p05": 0.1818248417157093, "p25": 0.9042740800826413, "p50": 1.7598310735945695, "p75": 2.5833158334993214, "p95": 3.7803500331128292, "max": 33.04662372258118}, "individual_reduction_pct": {"n": 2284, "mean": 32.33956386153973, "min": 0.0300350680770167, "p05": 4.100240957544412, "p25": 18.796903039104713, "p50": 33.31672923931485, "p75": 44.83439022081201, "p95": 58.12401774172194, "max": 99.95041644882316}, "aggregate_reduction_db": {"n": 2284, "mean": 1.520384560979586, "min": 0.0012169556342485, "p05": 0.13744069516265106, "p25": 0.7189057656132398, "p50": 1.456859073804104, "p75": 2.20234285140743, "p95": 3.252263518338263, "max": 4.266474010897824}, "fraction_before_pct": {"n": 2284, "mean": 85.7755728136742, "min": 10.021396603549306, "p05": 55.66809069093532, "p25": 82.57410890295111, "p50": 90.97766381374905, "p75": 94.23853847754712, "p95": 96.68831951956818, "max": 98.50524034878669}}
+Top2, trocas aceitas: {"current_i_linear_mw": {"n": 2874, "mean": 1.4534833005750048e-11, "min": 5.375545032256578e-13, "p05": 2.5768038030358076e-12, "p25": 4.214456488077717e-12, "p50": 6.312470533050015e-12, "p75": 8.233212720794565e-12, "p95": 5.420070648607244e-11, "max": 4.2733161241461936e-10}, "selected_i_linear_mw": {"n": 2874, "mean": 6.9012170589163025e-12, "min": 2.516509819771681e-19, "p05": 1.267833154904371e-15, "p25": 4.2034198404455284e-14, "p50": 2.701511337684308e-13, "p75": 1.1567049896044652e-12, "p95": 2.6766886776260984e-11, "max": 3.6263015990103374e-10}, "before_dbm": {"n": 2874, "mean": -111.72065358903852, "min": -122.69577495598176, "p05": -115.88920442843973, "p25": -113.75258529930937, "p50": -111.99800662259986, "p75": -110.84430669982649, "p95": -102.65995420283392, "max": -93.69234978492416}, "after_dbm": {"n": 2874, "mean": -126.98810174167211, "min": -185.99201370586, "p05": -148.96938155476045, "p25": -133.7639739290699, "p50": -125.68393221103744, "p75": -119.3677744178683, "p95": -105.72420711632094, "max": -94.40536078525432}, "individual_reduction_db": {"n": 2874, "mean": 15.267448152633609, "min": 0.0180367365589971, "p05": 1.4281181939375427, "p25": 7.126645866296789, "p50": 13.06710645201483, "p75": 21.088313728400237, "p95": 36.44302923425774, "max": 75.22933493865631}, "individual_reduction_pct": {"n": 2874, "mean": 84.55090117911897, "min": 0.414449982941889, "p05": 28.023908900378924, "p25": 80.62081024624533, "p50": 95.06497329854106, "p75": 99.22166095843626, "p95": 99.97731714692955, "max": 99.99999700037816}, "aggregate_reduction_db": {"n": 2874, "mean": 0.13095476712133453, "min": 0.0005804047097512, "p05": 0.021037849532895992, "p25": 0.04764152993073267, "p50": 0.0798498583685968, "p75": 0.1554071285274648, "p95": 0.37660382601763764, "max": 1.6461070700478757}, "fraction_before_pct": {"n": 2874, "mean": 4.377253269072461, "min": 0.116571932667717, "p05": 0.6526943915672287, "p25": 1.3350730017738153, "p50": 2.0777727122657006, "p75": 4.187768101093098, "p95": 17.109802581164477, "max": 54.62250669880336}}
+Top3, trocas aceitas: {"current_i_linear_mw": {"n": 3485, "mean": 4.406237661711383e-12, "min": 3.854386054274503e-13, "p05": 1.1374646723192556e-12, "p25": 2.947474806001147e-12, "p50": 3.880215150480918e-12, "p75": 5.405048314754101e-12, "p95": 8.26846255104427e-12, "max": 8.234419674639909e-11}, "selected_i_linear_mw": {"n": 3485, "mean": 5.117377945525634e-13, "min": 5.217140373799984e-25, "p05": 5.217926780151914e-16, "p25": 1.7506411204340378e-14, "p50": 1.0851915976472636e-13, "p75": 4.614712192960758e-13, "p95": 2.385487144763263e-12, "max": 3.546650959535271e-11}, "before_dbm": {"n": 3485, "mean": -114.28474750400456, "min": -124.14044788683056, "p05": -119.44062286725733, "p25": -115.30549898416568, "p50": -114.11144192942882, "p75": -112.6720041961311, "p95": -110.82575702165819, "max": -100.8436700256374}, "after_dbm": {"n": 3485, "mean": -131.4912155081078, "min": -242.82567477874792, "p05": -152.82504186852688, "p25": -137.56802874698724, "p50": -129.64493577525218, "p75": -123.35855379558254, "p95": -116.22422919712744, "max": -104.50181550125932}, "individual_reduction_db": {"n": 3485, "mean": 17.20646800410325, "min": 0.0022005429622137, "p05": 2.7211356657219987, "p25": 9.159195015207542, "p50": 15.2649562358528, "p75": 23.1089757452213, "p95": 37.6854925669464, "max": 128.89634785625714}, "individual_reduction_pct": {"n": 3485, "mean": 89.19438253729223, "min": 0.0506565394532976, "p05": 46.55749321448673, "p25": 87.8638622148696, "p50": 97.0248807607934, "p75": 99.51123238164284, "p95": 99.98296068868817, "max": 99.99999999998712}, "aggregate_reduction_db": {"n": 3485, "mean": 0.06662011201484229, "min": 2.804031825576203e-05, "p05": 0.01225883410380704, "p25": 0.029332729853678, "p50": 0.0480247683303503, "p75": 0.0842699463611182, "p95": 0.18074139351065796, "max": 0.62029124293396}, "fraction_before_pct": {"n": 3485, "mean": 1.6998544948890628, "min": 0.0795123030891485, "p05": 0.4121663004458108, "p25": 0.7636304019995196, "p50": 1.2611075407791297, "p75": 2.1169389362574598, "p95": 4.417272408384308, "max": 17.240232980386764}}
+
+CANDIDATOS E RECUSAS
+Motivos nos eventos: {"ACCEPTED": 101972, "BELOW_MIN_REDUCTION": 5791, "NO_AGGREGATE_REDUCTION": 20}
+Motivos nos registros de candidatos: {"SERVICE_ELEVATION": 4342756, "EVALUATED": 730767, "USER_SERVICE_ELEVATION": 19015}
+Os contadores acima se referem a avaliacoes, nao a satelites unicos.
+Feixes examinados sem candidato avaliado: 0.
+BELOW_MIN_REDUCTION: melhor alternativa elegivel nao satisfaz reducao individual minima (0 dB).
+NO_AGGREGATE_REDUCTION: alternativa individual proposta nao reduz o agregado recalculado.
+
+PERCENTIS DA DISTRIBUICAO COMPLETA DE INR [dB]
+Percentil | antes | depois | reducao
+50 | -7.832058813 | -7.839341301 | 0.007282488
+75 | -0.858517891 | -1.503802426 | 0.645284535
+80 | 0.962647160 | 0.363151934 | 0.599495227
+90 | 3.885172800 | 2.135726602 | 1.749446198
+95 | 5.104707422 | 2.712164933 | 2.392542489
+99 | 6.196975130 | 3.646513241 | 2.550461889
+
+RECORTE DESCRITIVO PERTO DA INR20% INICIAL (+/-0.5 dB)
+Intervalo: [0.462647160, 1.462647160] dB. Faixa escolhida apenas para descricao, nao um limiar otimizado.
+{"n": 295, "top1_initial_pct": {"n": 295, "mean": 82.70436241666502, "min": 44.566209537673565, "p05": 52.63044818647426, "p25": 83.1267239305179, "p50": 87.42693101427098, "p75": 89.38644150656911, "p95": 91.26112089569207, "max": 92.7179133436262}, "top3_initial_pct": {"n": 295, "mean": 90.72764337127074, "min": 82.9852339316001, "p05": 87.55668650663392, "p25": 89.77749132785394, "p50": 90.9566416523485, "p75": 92.07425698504875, "p95": 93.11859602813074, "max": 93.84898816469428}, "top1_reasons": {"BELOW_MIN_REDUCTION": 154, "ACCEPTED": 141}, "accepted_top1_reduction_db": {"n": 141, "mean": 0.8676530750852312, "min": 0.004101788504975, "p05": 0.050684395024003, "p25": 0.2597640993362852, "p50": 0.5254305776466064, "p75": 1.1992770732632785, "p95": 2.620818199086762, "max": 4.571716852024999}, "aggregate_reduction_db": {"n": 295, "mean": 0.6362163241844999, "min": 0.0953818685289888, "p05": 0.14625056009401613, "p25": 0.22946768655506844, "p50": 0.3529341085237689, "p75": 0.7777320164220853, "p95": 2.169232612256569, "max": 3.75692220233843}}
+Snapshots que ocupam a ordem 8000 antes e depois:
+{"9467": {"inr_before_db": 0.9626471602734056, "inr_after_db": -0.9346364746962336, "reduction_db": 1.8972836349696391, "accepted_changes": 30}, "8840": {"inr_before_db": 0.6294967856310194, "inr_after_db": 0.3631519335319666, "reduction_db": 0.2663448520990528, "accepted_changes": 25}}
+
+VARIACAO DO LIMITE HO
+{"HO5": {"inr20_db": 0.4804597326655937, "recovered": 227, "additional_improved_by_ho30": 3636}, "HO10": {"inr20_db": 0.4331709984415113, "recovered": 279, "additional_improved_by_ho30": 3584}, "HO15": {"inr20_db": 0.4115418188053183, "recovered": 301, "additional_improved_by_ho30": 3562}, "HO20": {"inr20_db": 0.3921902692488288, "recovered": 320, "additional_improved_by_ho30": 3543}, "HO25": {"inr20_db": 0.3738178727302852, "recovered": 332, "additional_improved_by_ho30": 3531}}
+
+VALIDACAO
+system_inr.csv final coincide com tcc2_snapshots e com os passos finais.
+INR20% coincide com a tabela usada nos graficos do artigo.
+Candidatos selecionados conferidos: 101972.
+Erro maximo salvo previsao/recalculo: 0.0 dB.
+Diferenca maxima agregado recalculado versus substituir somente um termo: 0.000412498414 dB/troca.
+Pequena variacao dos demais termos existe; a reducao agregada foi obtida dos registros recalculados.
+Nao atribuir esta diferenca automaticamente ao feixe selecionado.
+Variacao acumulada dos demais termos, em percentual do agregado inicial:
+{"n": 3863, "mean": 0.014422664172634481, "min": -0.03384007135906817, "p05": -0.0005505488445964741, "p25": 0.0061230325879707585, "p50": 0.012754100856618367, "p75": 0.02096716312828449, "p95": 0.03596683173204667, "max": 0.06690495906724953}
+
+========================================================================
+
+CENARIO 340 km
+Fonte: D:\SHARC_outputs\07_TCC2_DC_MSS_to_FS\output_tcc2_SA_noPY_340km_FS20m_LF50_Azi90_HO30_2026-11-08_01
+Snapshots totais: 10000. Criticos iniciais: 8900.
+Criticos com troca: 8900; sem troca: 0.
+Trocas aceitas: 188975. Feixes examinados: 201705.
+Recuperados: 3940 (44.2697% dos criticos).
+Excedencia inicial/final: 89.00% / 49.60%.
+INR20% antes/depois: 3.434180259 / 2.884769948 dB.
+Reducao INR20%: 0.549410311 dB.
+Margem antes/depois: -9.434180259 / -8.884769948 dB.
+
+Trocas por snapshot critico: quantidade : frequencia
+  1: 301, 2: 257, 3: 214, 4: 164, 5: 138, 6: 122, 7: 153, 8: 109, 9: 126, 10: 135, 11: 126, 12: 126, 13: 130, 14: 133, 15: 141, 16: 131, 17: 155, 18: 121, 19: 147, 20: 111, 21: 110, 22: 129, 23: 134, 24: 179, 25: 272, 26: 539, 27: 1075, 28: 1583, 29: 1333, 30: 506
+Resumo: {"n": 8900, "mean": 21.23314606741573, "min": 1.0, "p05": 2.0, "p25": 14.0, "p50": 27.0, "p75": 28.0, "p95": 30.0, "max": 30.0}
+Paradas: {"SEARCH_EXHAUSTED": 4475, "PROTECTION_REACHED": 3940, "ACCEPTED_LIMIT": 485}
+SEARCH_EXHAUSTED significa esgotamento dos top30 iniciais, nao de todos os feixes ativos.
+ACCEPTED_LIMIT conta somente paradas por limite. Uma troca numero 30 pode tambem atingir protecao.
+
+REDUCOES AGREGADAS NOS SNAPSHOTS CRITICOS [dB]
+{"n": 8900, "mean": 1.3814391262499524, "min": 0.037323254807403394, "p05": 0.24564774348123639, "p25": 0.6783983708116991, "p50": 1.3101997061397341, "p75": 1.9084050241346695, "p95": 2.9016306914741343, "max": 5.785882802870702}
+Sem trocas: nenhum snapshot critico neste cenario.
+Reducao relativa [%]: {"n": 8900, "mean": 25.90872711931528, "min": 0.8557174182416749, "p05": 5.499256362775372, "p25": 14.461788997410663, "p50": 26.042873419336694, "p75": 35.55941146364694, "p95": 48.733114776162836, "max": 73.61168135090624}
+
+CONTRIBUICOES DOS FEIXES COM TROCAS ACEITAS
+current_i_linear_mw: {"n": 188975, "mean": 1.5776696846803322e-11, "min": 2.4664807356056585e-13, "p05": 4.935223680152946e-13, "p25": 7.073064692177399e-13, "p50": 9.843553021078969e-13, "p75": 1.662138474578839e-12, "p95": 9.18033129984945e-12, "max": 5.289741365016282e-09}
+selected_i_linear_mw: {"n": 188975, "mean": 8.894148270914443e-12, "min": 7.403861464174299e-24, "p05": 2.1065979274396262e-16, "p25": 6.8017900567417974e-15, "p50": 3.6346827970168e-14, "p75": 1.3370372250828103e-13, "p95": 1.715334154014073e-12, "max": 2.715484811519057e-09}
+before_dbm: {"n": 188975, "mean": -118.72286830568837, "min": -126.07922272236235, "p05": -123.06693158930628, "p25": -121.50392369723934, "p50": -120.06848115091768, "p75": -117.79332797496696, "p95": -110.37141645706971, "max": -82.76565561706246}
+after_dbm: {"n": 188975, "mean": -135.48883016323, "min": -231.3054171605467, "p05": -156.76418348176495, "p25": -141.6737677707924, "p50": -134.3953348453432, "p75": -128.73856501191148, "p95": -117.65651274503615, "max": -85.66152621997448}
+individual_reduction_mw: {"n": 188975, "mean": 6.882548575888878e-12, "min": 3.0509837297291823e-16, "p05": 3.75097732888003e-13, "p25": 6.269109008926995e-13, "p50": 9.003895285205452e-13, "p75": 1.538474528724939e-12, "p95": 7.682968637844695e-12, "max": 2.769873027321388e-09}
+individual_reduction_db: {"n": 188975, "mean": 16.765961857541637, "min": 0.00020150036055717235, "p05": 2.449055070774319, "p25": 9.278091117977976, "p50": 14.83589942052463, "p75": 22.146493742518842, "p95": 37.24327152040217, "max": 114.30479603750838}
+individual_reduction_pct: {"n": 188975, "mean": 88.8672671802307, "min": 0.004639609631296171, "p05": 43.102328545804944, "p25": 88.19160456508132, "p50": 96.71594775209013, "p75": 99.3899707970582, "p95": 99.98113430281416, "max": 99.99999999962887}
+fraction_before_pct: {"n": 188975, "mean": 2.1478785956025264, "min": 0.015187860899971995, "p05": 0.056093621534623925, "p25": 0.15803986745482537, "p50": 0.7519275118721696, "p75": 1.4038815184620044, "p95": 6.455871032599812, "max": 97.96428229173277}
+aggregate_reduction_db: {"n": 188975, "mean": 0.06506050124950166, "min": 2.898766510384121e-06, "p05": 0.002058318258558245, "p25": 0.005898636274764613, "p50": 0.028023049201920003, "p75": 0.05670800420028854, "p95": 0.23282172514896599, "max": 4.4139037611066385}
+
+TOP1, TOP2 E TOP3 (POSICAO INICIAL)
+Decisoes: {"1": {"examined": 8900, "unexamined": 0, "reasons": {"ACCEPTED": 6527, "BELOW_MIN_REDUCTION": 2373}}, "2": {"examined": 8605, "unexamined": 295, "reasons": {"ACCEPTED": 7100, "BELOW_MIN_REDUCTION": 1505}}, "3": {"examined": 8363, "unexamined": 537, "reasons": {"ACCEPTED": 7589, "BELOW_MIN_REDUCTION": 774}}}
+Top3 concentracao inicial [%]: {"n": 8900, "mean": 44.590574071107916, "min": 3.520549973675966, "p05": 9.462633647520182, "p25": 17.25626526845557, "p50": 28.220158206759805, "p75": 81.9366918368853, "p95": 95.40937624476871, "max": 98.33661506911643}
+Reducoes dos top3 divididas pela interferencia agregada inicial [%]:
+{"n": 8900, "mean": 15.057779274231482, "min": 0.0, "p05": 1.657218530193375, "p25": 6.706168153196127, "p50": 12.068311580550052, "p75": 19.779376907883183, "p95": 42.483501524127085, "max": 64.71539042878317}
+Top1, trocas aceitas: {"current_i_linear_mw": {"n": 6527, "mean": 3.9837711319138597e-10, "min": 1.0943635335311937e-12, "p05": 3.6352478082926838e-12, "p25": 6.683590779105589e-12, "p50": 1.2738353483970111e-11, "p75": 4.924962235627448e-10, "p95": 2.1251343289950675e-09, "max": 5.289741365016282e-09}, "selected_i_linear_mw": {"n": 6527, "mean": 2.452706144034214e-10, "min": 9.353128663862144e-20, "p05": 5.5212683742416035e-15, "p25": 2.4907068730663367e-13, "p50": 1.963094879514452e-12, "p75": 3.643272923452063e-10, "p95": 1.1164638002272305e-09, "max": 2.715484811519057e-09}, "before_dbm": {"n": 6527, "mean": -104.68698452229357, "min": -119.6083838697816, "p05": -114.39466638991384, "p25": -111.74990157210593, "p50": -108.94886703793296, "p75": -93.07661563813132, "p95": -86.72613613615772, "max": -82.76565561706246}, "after_dbm": {"n": 6527, "mean": -114.86992105635235, "min": -190.2904309135531, "p05": -142.57961683358764, "p25": -126.03677381397227, "p50": -117.07058709746, "p75": -94.38510904763143, "p95": -89.52155354152318, "max": -85.66152621997448}, "individual_reduction_db": {"n": 6527, "mean": 10.182936534058783, "min": 0.0013713839930686, "p05": 0.4903789633835932, "p25": 2.2000618887977907, "p50": 6.738632309692747, "p75": 15.184849284839892, "p95": 30.99341155604337, "max": 71.64096819030696}, "individual_reduction_pct": {"n": 6527, "mean": 67.28993050156257, "min": 0.0315722982927035, "p05": 10.677246228972734, "p25": 39.74489979835791, "p50": 78.80971640467784, "p75": 96.96949366087813, "p95": 99.92044582918516, "max": 99.99999314664576}, "aggregate_reduction_db": {"n": 6527, "mean": 0.6716307937687893, "min": 0.0002262072101899, "p05": 0.09240199937198491, "p25": 0.22455377771995438, "p50": 0.3644707230004087, "p75": 0.6674264825277945, "p95": 2.589691262380067, "max": 4.413903761106639}, "fraction_before_pct": {"n": 6527, "mean": 30.551436527335895, "min": 1.3957805865848731, "p05": 3.8338764349943015, "p25": 6.9367357302209625, "p50": 11.113815343406571, "p75": 66.89217443961297, "p95": 94.39884069991446, "max": 97.96428229173276}}
+Top2, trocas aceitas: {"current_i_linear_mw": {"n": 7100, "mean": 1.4635558979920755e-11, "min": 9.362698898630467e-13, "p05": 2.181473990083853e-12, "p25": 4.98733010494169e-12, "p50": 7.809810805699432e-12, "p75": 1.225476830300291e-11, "p95": 2.0025456068482094e-11, "max": 1.146234864751798e-09}, "selected_i_linear_mw": {"n": 7100, "mean": 6.4516933112766724e-12, "min": 2.197953471001541e-21, "p05": 1.4052063514036453e-15, "p25": 5.733897842071575e-14, "p50": 5.05135163950055e-13, "p75": 2.2929045109012835e-12, "p95": 9.739919291407941e-12, "max": 1.0157927997252792e-09}, "before_dbm": {"n": 7100, "mean": -111.08122480853956, "min": -120.28598943160551, "p05": -116.61249960805448, "p25": -113.02131896773503, "p50": -111.07359487442599, "p75": -109.11694916277007, "p95": -106.98417585605551, "max": -89.40726385845956}, "after_dbm": {"n": 7100, "mean": -125.39004492442045, "min": -206.5798150549813, "p05": -148.5226566639055, "p25": -132.41551518540967, "p50": -122.9659240394029, "p75": -116.39614096766977, "p95": -110.1144469404439, "max": -89.93194869919178}, "individual_reduction_db": {"n": 7100, "mean": 14.308820115880867, "min": 0.0011123420605938, "p05": 1.2339169718697593, "p25": 5.727736894571405, "p50": 11.861599318501623, "p75": 19.96279049157586, "p95": 35.48153429362794, "max": 91.81413032160692}, "individual_reduction_pct": {"n": 7100, "mean": 81.73531176168531, "min": 0.0256093427181913, "p05": 24.73235917202916, "p25": 73.25600223938953, "p50": 93.48611518993926, "p75": 98.99139538000318, "p95": 99.97169606312796, "max": 99.99999993414528}, "aggregate_reduction_db": {"n": 7100, "mean": 0.1950610227265885, "min": 0.0002071064439235, "p05": 0.025429872774547068, "p25": 0.08559886765422989, "p50": 0.1697297407402658, "p75": 0.27428344759774953, "p95": 0.4514538490219328, "max": 1.482081312483828}, "fraction_before_pct": {"n": 7100, "mean": 5.634789655351405, "min": 0.124198972994968, "p05": 0.9991842430969613, "p25": 2.6040466357259993, "p50": 4.970024883459209, "p75": 7.438330276880708, "p95": 11.863142246940605, "max": 52.31045276568938}}
+Top3, trocas aceitas: {"current_i_linear_mw": {"n": 7589, "mean": 6.9043817968884385e-12, "min": 8.291932649813977e-13, "p05": 1.5514967319295173e-12, "p25": 3.409549044229012e-12, "p50": 6.075526175280382e-12, "p75": 8.923594452336799e-12, "p95": 1.65034199054863e-11, "max": 1.8262061335789008e-10}, "selected_i_linear_mw": {"n": 7589, "mean": 1.2666912051814525e-12, "min": 2.711247531212719e-23, "p05": 5.810102458204603e-16, "p25": 2.9527389937541273e-14, "p50": 2.786464335624079e-13, "p75": 1.3879651370315381e-12, "p95": 5.624512393538083e-12, "max": 9.928531508918636e-11}, "before_dbm": {"n": 7589, "mean": -112.60278699291649, "min": -120.81344234066472, "p05": -118.09249135011845, "p25": -114.67303058120116, "p50": -112.1641610371728, "p75": -110.49460175178253, "p95": -107.82426086729419, "max": -97.3845020291168}, "after_dbm": {"n": 7589, "mean": -128.167204113109, "min": -225.6683083043416, "p05": -152.35817713187527, "p25": -135.29774940634684, "p50": -125.54946511172572, "p75": -118.5762144237178, "p95": -112.49915795662798, "max": -100.03114981588725}, "individual_reduction_db": {"n": 7589, "mean": 15.564417120192495, "min": 0.0002015003605571, "p05": 1.6416730933197279, "p25": 6.784400866269351, "p50": 13.101367679617118, "p75": 21.564583985539283, "p95": 37.77428280668389, "max": 114.30479603750838}, "individual_reduction_pct": {"n": 7589, "mean": 84.4506135302564, "min": 0.0046396096312961, "p05": 31.47758022679253, "p25": 79.03185972339656, "p50": 95.10375397429355, "p75": 99.30250419258832, "p95": 99.98330556418436, "max": 99.99999999962888}, "aggregate_reduction_db": {"n": 7589, "mean": 0.13386284629900894, "min": 0.0001594269019165, "p05": 0.0156642208095206, "p25": 0.0524520518938516, "p50": 0.1073229419039307, "p75": 0.1911348427610439, "p95": 0.3319552527556536, "max": 0.6696787354726008}, "fraction_before_pct": {"n": 7589, "mean": 3.587406233454216, "min": 0.0980864217357283, "p05": 0.6231614302958558, "p25": 1.566980932236545, "p50": 2.919718744201614, "p75": 5.208782065431826, "p95": 8.410546326620551, "max": 19.815543840088523}}
+
+CANDIDATOS E RECUSAS
+Motivos nos eventos: {"ACCEPTED": 188975, "BELOW_MIN_REDUCTION": 12101, "NO_ELIGIBLE_TARGET": 617, "NO_AGGREGATE_REDUCTION": 12}
+Motivos nos registros de candidatos: {"SERVICE_ELEVATION": 9377950, "EVALUATED": 850649, "USER_SERVICE_ELEVATION": 24177}
+Os contadores acima se referem a avaliacoes, nao a satelites unicos.
+Feixes examinados sem candidato avaliado: 617.
+BELOW_MIN_REDUCTION: melhor alternativa elegivel nao satisfaz reducao individual minima (0 dB).
+NO_AGGREGATE_REDUCTION: alternativa individual proposta nao reduz o agregado recalculado.
+
+PERCENTIS DA DISTRIBUICAO COMPLETA DE INR [dB]
+Percentil | antes | depois | reducao
+50 | -3.856401989 | -6.000547342 | 2.144145353
+75 | 1.395705158 | 0.739722511 | 0.655982647
+80 | 3.434180259 | 2.884769948 | 0.549410311
+90 | 6.900305505 | 5.473481034 | 1.426824471
+95 | 8.494539903 | 6.136142668 | 2.358397235
+99 | 9.761009421 | 7.145213391 | 2.615796030
+
+RECORTE DESCRITIVO PERTO DA INR20% INICIAL (+/-0.5 dB)
+Intervalo: [2.934180259, 3.934180259] dB. Faixa escolhida apenas para descricao, nao um limiar otimizado.
+{"n": 244, "top1_initial_pct": {"n": 244, "mean": 78.66768505959318, "min": 41.33251377280974, "p05": 55.14835313825406, "p25": 77.50703013578728, "p50": 81.35959866751185, "p75": 83.80464105180003, "p95": 87.1075073621144, "max": 89.53331498735547}, "top3_initial_pct": {"n": 244, "mean": 85.37964193730443, "min": 78.60517115490191, "p05": 80.57998748106519, "p25": 83.43751814377829, "p50": 85.46205619197553, "p75": 87.43146866631362, "p95": 89.71695905837647, "max": 91.1886857471208}, "top1_reasons": {"BELOW_MIN_REDUCTION": 191, "ACCEPTED": 53}, "accepted_top1_reduction_db": {"n": 53, "mean": 1.0274464355789374, "min": 0.0087374960538259, "p05": 0.08290564158185272, "p25": 0.2838916484915535, "p50": 0.625289707746237, "p75": 1.4476394160634416, "p95": 2.8337631591345156, "max": 3.949286421376001}, "aggregate_reduction_db": {"n": 244, "mean": 0.5026786532149585, "min": 0.1012052448400027, "p05": 0.15590704822732815, "p25": 0.23645832014902973, "p50": 0.3442020301228228, "p75": 0.4539435150978867, "p95": 1.6968518901820502, "max": 3.4645903387385464}}
+Snapshots que ocupam a ordem 8000 antes e depois:
+{"7200": {"inr_before_db": 3.434180258574102, "inr_after_db": 3.330473489039136, "reduction_db": 0.1037067695349662, "accepted_changes": 26}, "96": {"inr_before_db": 3.144155460883354, "inr_after_db": 2.884769947720258, "reduction_db": 0.259385513163096, "accepted_changes": 28}}
+
+VARIACAO DO LIMITE HO
+{"HO5": {"inr20_db": 3.0571899670759706, "recovered": 1023, "additional_improved_by_ho30": 7877}, "HO10": {"inr20_db": 3.0017689482106533, "recovered": 1649, "additional_improved_by_ho30": 7251}, "HO15": {"inr20_db": 2.964035118488468, "recovered": 2289, "additional_improved_by_ho30": 6611}, "HO20": {"inr20_db": 2.92285308954682, "recovered": 2944, "additional_improved_by_ho30": 5956}, "HO25": {"inr20_db": 2.9064878064601487, "recovered": 3475, "additional_improved_by_ho30": 5425}}
+
+VALIDACAO
+system_inr.csv final coincide com tcc2_snapshots e com os passos finais.
+INR20% coincide com a tabela usada nos graficos do artigo.
+Candidatos selecionados conferidos: 188975.
+Erro maximo salvo previsao/recalculo: 0.0 dB.
+Diferenca maxima agregado recalculado versus substituir somente um termo: 0.000335690392 dB/troca.
+Pequena variacao dos demais termos existe; a reducao agregada foi obtida dos registros recalculados.
+Nao atribuir esta diferenca automaticamente ao feixe selecionado.
+Variacao acumulada dos demais termos, em percentual do agregado inicial:
+{"n": 8900, "mean": 0.007918529872706838, "min": -0.01272623192782961, "p05": -0.003645005471221707, "p25": 0.0007817829294804421, "p50": 0.004951471738118652, "p75": 0.012314730437034562, "p95": 0.029531540979971224, "max": 0.08093056559696536}
+
+========================================================================
+
+INTERPRETACAO SUSTENTADA PELOS REGISTROS
+525 km: o maior feixe sozinho concentra uma mediana de 84.42% do agregado inicial critico.
+Concentracao top3 de 91.16% nao equivale a uma reducao disponivel de 91.16%.
+O HO preserva a transmissao e substitui sua contribuicao por outra, em vez de elimina-la.
+O top1 nao encontra melhora em 1579/3863 snapshots (40.87%). Nos aceitos, sua reducao
+individual mediana e 1.76 dB, muito menor que a mediana de 15.74 dB de todas as trocas.
+No entorno descritivo da INR20%, 154/295 top1 nao melhoram; entre os outros 141,
+a reducao individual mediana e 0.525 dB. A reducao agregada mediana neste entorno e 0.353 dB.
+A melhora da cauda superior e maior: P90 cai 1.75 dB, P95 cai 2.39 dB e P99 cai 2.55 dB.
+A diferenca de percentis nao e a media/mediana das reducoes pareadas. A ordem dos snapshots muda.
+Ha evidencias de limitacao pela reducao alcancavel do componente dominante nas alternativas
+avaliadas e pelo efeito local sobre o percentil. Ausencia total de elegiveis nao explica 525 km:
+todos os feixes examinados possuem ao menos um candidato fisicamente avaliado.
+O limite e a busca top30 encerram muitos snapshots, mas estes dados nao mostram o que
+aconteceria alem de 30 ou com restricoes diferentes. Nao afirmar que seriam irrelevantes.
+340 km: maior parcela de snapshots e recuperada, apesar do ganho de INR20% semelhante.
+A populacao critica e a distribuicao de concentracao sao diferentes entre as altitudes.
+As comparacoes sao descritivas das saidas existentes, nao uma decomposicao causal da geometria.
+Esta auditoria nao isola ganho TX, ganho RX, propagacao ou elevacao como causa unica.
+Nao foi realizado novo bootstrap, nem testada significancia de diferencas nesta auditoria.

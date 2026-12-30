@@ -1,0 +1,88 @@
+FIGURAS CONTEXTUALIZADAS DO TCC - 27/11/2026
+
+ENTREGA
+Nove graficos com sufixo _contexto, em PNG (400 dpi) e PDF vetorial.
+Uma figura nova: fig_integracao_geometria_inr_handover, em PNG, PDF e SVG.
+Prancha de inspecao: prancha_contexto.png. Previews menores em previas/.
+Tabela original/novo/cenario: mapa_arquivos_e_parametros.csv.
+Script editavel: C:/GitHub/SHARC/tools/generate_tcc_context_figures.py
+
+PARAMETROS DOS CONTEXTOS
+Todos os nove graficos incluem LF=20% e LF=50%.
+1. margem_power_backoff_bootstrap_contexto: duas altitudes por painel;
+   FS20/FS40 nas series; referencia D=0 e PBO10 a PBO100, passo 10 km.
+2. margem_handover_bootstrap_contexto: duas altitudes por painel;
+   FS20/FS40 nas series; referencia e HO5/10/15/20/25/30.
+3. ho_mudanca_angulos_contexto: colunas 340/525; linhas TX/RX;
+   FS20/FS40 e LF20/LF50 nas series; medianas das mudancas ACEITAS.
+4. ho_indicador_340km_contexto: somente 340; ambos LF/FS;
+   estado inicial antes do HO, nao angulos apos HO.
+5. ho_indicador_525km_contexto: somente 525; ambos LF/FS;
+   estado inicial antes do HO.
+6. 01_grupos_PBO_contexto: linhas 340/LF20,340/LF50,525/LF20,525/LF50;
+   colunas P5 EE/outage; somente FS20, inclusive no PBO;
+   D=10..100 km. Referencia especifica dos mesmos integrantes de cada grupo.
+7. 02_grupos_HO_contexto: mesma organizacao; somente FS20;
+   HO5..HO30. Referencia especifica dos mesmos integrantes de cada grupo.
+8. 03_panorama_global_contexto: colunas PBO/HO, linhas EE/outage;
+   340/525 e LF20/LF50 nas series; somente FS20; referencia em zero.
+9. compromisso_protecao_desempenho_FS40_contexto: colunas 340/525;
+   FS40, ambos LF, PBO10..100, HO5..30 e referencia.
+   Mantida a correspondencia original entre protecao FS40 e desempenho:
+   PBO/referencia compartilham desempenho validado FS20; HO usa FS40.
+
+PRESERVACAO
+As tres figuras de campanha07 com PDF existente foram incorporadas diretamente
+como paginas vetoriais, sem redesenhar curvas, trocar escalas ou recortar eixos.
+Os outros seis graficos foram desenhados pelas funcoes originais, a partir das
+tabelas finais existentes, com salvamento interceptado para destinos novos.
+Nao se executou bootstrap, calculo de indicadores, simulador ou campanha.
+Os estilos e legendas originais foram preservados. Somente se acrescentou uma
+faixa superior com os pictogramas comuns, mantendo a largura fisica dos paineis.
+Isso aumenta discretamente a altura total, sem diminuir a area do grafico.
+Os pictogramas sao desenhados por codigo e permanecem vetoriais nos PDFs.
+validacao_fontes.json registra SHA256 e verificacao de integridade das fontes.
+
+FIGURAS DO INDICADOR GEOMETRICO
+Nao havia arquivos literalmente chamados ho_indicador_340km.png e
+ho_indicador_525km.png no repositorio consultado. Os nomes de entrega foram
+aplicados as figuras figura7_ab_pibic/figura7_tcc_340km.png e 525km.png,
+que correspondem aos dois paineis e numeros discutidos na auditoria anterior.
+O mapa CSV registra o caminho exato usado. Nao foi usada uma previa antiga.
+Painel (a): media entre quatro cenarios de riscos por faixa, cinza Q1-Q3,
+barras Clopper-Pearson conservadoras; nao sao barras bootstrap.
+Painel (b): medias macro de taxas condicionais, nao uma matriz agrupada.
+Avaliam-se 5.000 snapshots por cenario; selecao de sentido/limiar nos outros
+5.000. A nota superior deixa essa separacao explicita. Nenhum numero mudou.
+Para o texto/legenda usar a ressalva de medias macro da auditoria, e nao
+inferir prevalencia de uma unica populacao pelas tres curvas agregadas.
+fontes_regeneradas/ contem apenas copias derivadas das tabelas de desenho.
+
+NOVA FIGURA
+O modelo de satelite vem de latincom_visual_style; o FS vem do asset
+fs_horizontal_north, usando os anchors de foco, base e pointing existentes.
+Plano e hexagonos reutilizam tcc_diagram_primitives. UE e ponto azul escuro.
+Apenas a regiao de servico tem celulas. O pointing FS e horizontal.
+psi_TX: eixo satelite-centro da celula versus satelite-FS.
+psi_RX: pointing fixo FS versus FS-satelite. Sao angulos esquematicos,
+nao valores numericos extraidos de um snapshot real.
+O feixe aponta para o centro, nao para o ponto UE deslocado dentro da celula.
+O painel direito soma apenas contribuicoes ativas em mW, converte para dBm,
+subtrai o ruido e testa INR do snapshot > -6 dB. Nao testa INR20%.
+Mostra a busca condicionada a elegibilidade/reducao, atualizacao e reavaliacao,
+com encerramento sem alternativa, por esgotamento ou limite de trocas.
+Os satelites e antena FS sao os assets rasterizados de alta resolucao ja
+aprovados; linhas, textos, celulas, angulos e blocos sao vetoriais em PDF/SVG.
+Portanto a nova figura e hibrida, nao inteiramente vetorial.
+
+LATEX
+inclusao_figura_nova.tex e somente um trecho opcional, nao foi aplicado ao TCC.
+Nao foi localizado o LaTeX atual das Figuras 2.5/3.7/3.8 nem seus labels de
+equacoes. Foram reutilizados os scripts correspondentes e a notacao fornecida.
+Nao foram inventados labels de equacoes existentes nem fixadas suas numeracoes.
+O trecho usa apenas o novo label fig:integracao_geometria_inr_handover.
+
+REPRODUCAO
+Executar o script novo com Python e dependencias da .venv disponiveis.
+O script conhece a raiz a partir de sua propria localizacao.
+Saidas restritas a esta pasta. Os arquivos originais sao somente lidos.

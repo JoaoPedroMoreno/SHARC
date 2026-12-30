@@ -1,0 +1,126 @@
+DESEMPENHO DOS USUARIOS DC-MSS-IMT - RESULTADOS EXISTENTES
+
+Configuracoes: 92 analisadas; 92 concluidas no inventario. Cada uma: 1000 snapshots.
+Nao foram executadas simulacoes nem modificados os outputs brutos.
+
+PRINCIPAIS RESULTADOS
+- HO30: variacao relativa do P5 de EE entre -0.335% e -0.223%; outage entre 0.0363% e 0.2617%; usuarios diretamente afetados entre 0.849% e 1.302%.
+- PBO100km: variacao relativa do P5 de EE entre -7.808% e -3.762%; outage entre 0.1819% e 0.7289%; usuarios diretamente afetados entre 3.250% e 4.766%.
+- Maior outage observado entre todas as configuracoes: 0.7289%; maior limite superior do IC95%: 0.7476%.
+- A comparacao HO30/PBO100 usa os limites maximos avaliados, nao estrategias ajustadas para a mesma margem de protecao do FS. Nao generalizar a superioridade para qualquer largura de PBO ou qualquer indicador.
+
+METODO E INTERPRETACAO
+- Populacao: usuarios ativos e atendidos na referencia; exclusao dos originalmente nao atendidos. Nenhum usuario e removido por entrar em outage apos mitigacao.
+- Pareamento: snapshot/seed, user_id, beam_id, cell_id, satelite primario, distancia do UE ao centro e hash da populacao. HO: hash do desempenho inicial tambem igual.
+- Referencia e PBO com FS20; HO com FS20 e FS40. A referencia FS20 e compartilhada na comparacao do HO40, verificada pelos hashes de desempenho inicial. Nao sao replicas independentes.
+- P5/P50 da distribuicao conjunta de registros usuario-snapshot, inversa da CDF empirica (sem interpolacao). Nao e media dos percentis de cada snapshot.
+- Delta P5 = P5(mitigacao) - P5(referencia), com IC da diferenca pareada. Isso e diferente do P5 das variacoes individuais, mostrado apenas nas tabelas de impactos.
+- IC95%: 10000 reamostragens de 1000 snapshots com reposicao, seed 20260727, preservando todos os usuarios de cada snapshot e os mesmos pesos na referencia e mitigacao. Limites: percentis 2.5/97.5. IC pontuais, nao simultaneos.
+- Outage solicitado: SINR < -6 dB. O campo sinr_outage do SHARC usa -10 dB e NAO foi utilizado para este indicador. Limite de referencia: 5%.
+- EE: spectral_efficiency_proxy_bps_hz exportada, conferida com o mapeamento SHARC. Nao e taxa medida de trafego. Seus limites SINR_min/max nao foram alterados para o limiar de outage -6 dB.
+- Nao afetados significa sem PBO direto ou sem reassociacao; ainda podem sofrer alteracao da interferencia intrassistemica.
+- Graficos de impacto principal: PBO100 e HO30; curvas completas e medias por intensidade permitem avaliar os demais casos. Grupos diretamente afetados por PBO/HO nao sao a mesma subpopulacao.
+- CDFs desenhadas com ate 2001 vertices amostrados, incluindo P5/P50. Estatisticas e bootstrap usam TODOS os registros. Marcadores de P5 e IC horizontais nas CDFs; faixas nas varreduras.
+- Compromisso: margem FS da campanha07 (numero de snapshots explicito no CSV), EE da campanha08 (1000). Configuracoes, sementes, hashes das contribuicoes iniciais e INR dos primeiros 1000 snapshots comparados. Ha diferencas no hash global de realizacao entre campanhas: NAO se presume identidade integral de todos os estados 07/08. Isso nao afeta o pareamento referencia/mitigacao dentro da campanha08. Barras marginais nao representam uma regiao conjunta de confianca.
+- Nao se deve interpretar IC degenerado de outage observado zero como prova de probabilidade populacional nula.
+
+RESULTADOS POR CENARIO (EE em bit/s/Hz; outage em %; delta em relacao a referencia)
+
+340 km / LF20% / FS20 m:
+  BASELINE: P5 EE=0.70894; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=2.90193; outage=0.0367% [0.0319, 0.0416]; afetados=0.000%.
+  PBO10km: P5 EE=0.70605; delta=-0.00289 IC95% [-0.00362, -0.00236]; P50 EE=2.89802; outage=0.0630% [0.0568, 0.0695]; afetados=0.356%.
+  PBO50km: P5 EE=0.69493; delta=-0.01402 IC95% [-0.01528, -0.01304]; P50 EE=2.87983; outage=0.1394% [0.1295, 0.1491]; afetados=2.037%.
+  PBO100km: P5 EE=0.68227; delta=-0.02667 IC95% [-0.02825, -0.02524]; P50 EE=2.84966; outage=0.1819% [0.1710, 0.1928]; afetados=4.760%.
+  HO5: P5 EE=0.70872; delta=-0.00022 IC95% [-0.00039, -0.00004]; P50 EE=2.90078; outage=0.0365% [0.0318, 0.0414]; afetados=0.129%.
+  HO30: P5 EE=0.70731; delta=-0.00164 IC95% [-0.00248, -0.00132]; P50 EE=2.89393; outage=0.0365% [0.0318, 0.0413]; afetados=0.852%.
+
+340 km / LF20% / FS40 m:
+  BASELINE (referencia/PBO FS20 compartilhado): P5 EE=0.70894; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=2.90193; outage=0.0367% [0.0319, 0.0416]; afetados=0.000%.
+  PBO10km (referencia/PBO FS20 compartilhado): P5 EE=0.70605; delta=-0.00289 IC95% [-0.00362, -0.00236]; P50 EE=2.89802; outage=0.0630% [0.0568, 0.0695]; afetados=0.356%.
+  PBO50km (referencia/PBO FS20 compartilhado): P5 EE=0.69493; delta=-0.01402 IC95% [-0.01528, -0.01304]; P50 EE=2.87983; outage=0.1394% [0.1295, 0.1491]; afetados=2.037%.
+  PBO100km (referencia/PBO FS20 compartilhado): P5 EE=0.68227; delta=-0.02667 IC95% [-0.02825, -0.02524]; P50 EE=2.84966; outage=0.1819% [0.1710, 0.1928]; afetados=4.760%.
+  HO5: P5 EE=0.70874; delta=-0.00020 IC95% [-0.00037, -0.00002]; P50 EE=2.90076; outage=0.0365% [0.0318, 0.0414]; afetados=0.128%.
+  HO30: P5 EE=0.70723; delta=-0.00171 IC95% [-0.00250, -0.00135]; P50 EE=2.89391; outage=0.0363% [0.0317, 0.0412]; afetados=0.849%.
+
+340 km / LF50% / FS20 m:
+  BASELINE: P5 EE=0.46623; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=1.68748; outage=0.1765% [0.1697, 0.1832]; afetados=0.000%.
+  PBO10km: P5 EE=0.46384; delta=-0.00239 IC95% [-0.00257, -0.00219]; P50 EE=1.68187; outage=0.2486% [0.2405, 0.2567]; afetados=0.359%.
+  PBO50km: P5 EE=0.45540; delta=-0.01082 IC95% [-0.01122, -0.01044]; P50 EE=1.65569; outage=0.4709% [0.4597, 0.4818]; afetados=2.051%.
+  PBO100km: P5 EE=0.44695; delta=-0.01927 IC95% [-0.01980, -0.01872]; P50 EE=1.61678; outage=0.5907% [0.5777, 0.6036]; afetados=4.766%.
+  HO5: P5 EE=0.46599; delta=-0.00024 IC95% [-0.00030, -0.00015]; P50 EE=1.68350; outage=0.1766% [0.1698, 0.1832]; afetados=0.249%.
+  HO30: P5 EE=0.46466; delta=-0.00156 IC95% [-0.00175, -0.00138]; P50 EE=1.66547; outage=0.1797% [0.1730, 0.1864]; afetados=1.302%.
+
+340 km / LF50% / FS40 m:
+  BASELINE (referencia/PBO FS20 compartilhado): P5 EE=0.46623; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=1.68748; outage=0.1765% [0.1697, 0.1832]; afetados=0.000%.
+  PBO10km (referencia/PBO FS20 compartilhado): P5 EE=0.46384; delta=-0.00239 IC95% [-0.00257, -0.00219]; P50 EE=1.68187; outage=0.2486% [0.2405, 0.2567]; afetados=0.359%.
+  PBO50km (referencia/PBO FS20 compartilhado): P5 EE=0.45540; delta=-0.01082 IC95% [-0.01122, -0.01044]; P50 EE=1.65569; outage=0.4709% [0.4597, 0.4818]; afetados=2.051%.
+  PBO100km (referencia/PBO FS20 compartilhado): P5 EE=0.44695; delta=-0.01927 IC95% [-0.01980, -0.01872]; P50 EE=1.61678; outage=0.5907% [0.5777, 0.6036]; afetados=4.766%.
+  HO5: P5 EE=0.46600; delta=-0.00023 IC95% [-0.00028, -0.00014]; P50 EE=1.68356; outage=0.1768% [0.1700, 0.1835]; afetados=0.245%.
+  HO30: P5 EE=0.46468; delta=-0.00155 IC95% [-0.00175, -0.00137]; P50 EE=1.66610; outage=0.1793% [0.1726, 0.1860]; afetados=1.272%.
+
+525 km / LF20% / FS20 m:
+  BASELINE: P5 EE=0.68270; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=2.41923; outage=0.0626% [0.0544, 0.0708]; afetados=0.000%.
+  PBO10km: P5 EE=0.67764; delta=-0.00506 IC95% [-0.00590, -0.00425]; P50 EE=2.41663; outage=0.0801% [0.0709, 0.0896]; afetados=0.257%.
+  PBO50km: P5 EE=0.65614; delta=-0.02656 IC95% [-0.02834, -0.02482]; P50 EE=2.40550; outage=0.1647% [0.1515, 0.1787]; afetados=1.452%.
+  PBO100km: P5 EE=0.62939; delta=-0.05331 IC95% [-0.05579, -0.05094]; P50 EE=2.38859; outage=0.2256% [0.2097, 0.2414]; afetados=3.261%.
+  HO5: P5 EE=0.68263; delta=-0.00007 IC95% [-0.00037, +0.00000]; P50 EE=2.41798; outage=0.0620% [0.0539, 0.0702]; afetados=0.169%.
+  HO30: P5 EE=0.68100; delta=-0.00170 IC95% [-0.00248, -0.00120]; P50 EE=2.41111; outage=0.0606% [0.0527, 0.0688]; afetados=1.123%.
+
+525 km / LF20% / FS40 m:
+  BASELINE (referencia/PBO FS20 compartilhado): P5 EE=0.68270; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=2.41923; outage=0.0626% [0.0544, 0.0708]; afetados=0.000%.
+  PBO10km (referencia/PBO FS20 compartilhado): P5 EE=0.67764; delta=-0.00506 IC95% [-0.00590, -0.00425]; P50 EE=2.41663; outage=0.0801% [0.0709, 0.0896]; afetados=0.257%.
+  PBO50km (referencia/PBO FS20 compartilhado): P5 EE=0.65614; delta=-0.02656 IC95% [-0.02834, -0.02482]; P50 EE=2.40550; outage=0.1647% [0.1515, 0.1787]; afetados=1.452%.
+  PBO100km (referencia/PBO FS20 compartilhado): P5 EE=0.62939; delta=-0.05331 IC95% [-0.05579, -0.05094]; P50 EE=2.38859; outage=0.2256% [0.2097, 0.2414]; afetados=3.261%.
+  HO5: P5 EE=0.68263; delta=-0.00007 IC95% [-0.00037, +0.00000]; P50 EE=2.41803; outage=0.0620% [0.0539, 0.0702]; afetados=0.166%.
+  HO30: P5 EE=0.68117; delta=-0.00152 IC95% [-0.00236, -0.00111]; P50 EE=2.41126; outage=0.0609% [0.0530, 0.0691]; afetados=1.101%.
+
+525 km / LF50% / FS20 m:
+  BASELINE: P5 EE=0.44922; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=1.58988; outage=0.2594% [0.2489, 0.2702]; afetados=0.000%.
+  PBO10km: P5 EE=0.44695; delta=-0.00227 IC95% [-0.00249, -0.00201]; P50 EE=1.58658; outage=0.3207% [0.3088, 0.3330]; afetados=0.257%.
+  PBO50km: P5 EE=0.43800; delta=-0.01121 IC95% [-0.01173, -0.01067]; P50 EE=1.57088; outage=0.5389% [0.5232, 0.5547]; afetados=1.441%.
+  PBO100km: P5 EE=0.42733; delta=-0.02188 IC95% [-0.02261, -0.02112]; P50 EE=1.54634; outage=0.7289% [0.7106, 0.7476]; afetados=3.250%.
+  HO5: P5 EE=0.44912; delta=-0.00010 IC95% [-0.00016, -0.00003]; P50 EE=1.58788; outage=0.2593% [0.2489, 0.2701]; afetados=0.174%.
+  HO30: P5 EE=0.44809; delta=-0.00112 IC95% [-0.00134, -0.00088]; P50 EE=1.57569; outage=0.2617% [0.2514, 0.2724]; afetados=1.155%.
+
+525 km / LF50% / FS40 m:
+  BASELINE (referencia/PBO FS20 compartilhado): P5 EE=0.44922; delta=+0.00000 IC95% [+0.00000, +0.00000]; P50 EE=1.58988; outage=0.2594% [0.2489, 0.2702]; afetados=0.000%.
+  PBO10km (referencia/PBO FS20 compartilhado): P5 EE=0.44695; delta=-0.00227 IC95% [-0.00249, -0.00201]; P50 EE=1.58658; outage=0.3207% [0.3088, 0.3330]; afetados=0.257%.
+  PBO50km (referencia/PBO FS20 compartilhado): P5 EE=0.43800; delta=-0.01121 IC95% [-0.01173, -0.01067]; P50 EE=1.57088; outage=0.5389% [0.5232, 0.5547]; afetados=1.441%.
+  PBO100km (referencia/PBO FS20 compartilhado): P5 EE=0.42733; delta=-0.02188 IC95% [-0.02261, -0.02112]; P50 EE=1.54634; outage=0.7289% [0.7106, 0.7476]; afetados=3.250%.
+  HO5: P5 EE=0.44912; delta=-0.00009 IC95% [-0.00015, -0.00002]; P50 EE=1.58792; outage=0.2593% [0.2489, 0.2701]; afetados=0.174%.
+  HO30: P5 EE=0.44810; delta=-0.00111 IC95% [-0.00132, -0.00087]; P50 EE=1.57576; outage=0.2612% [0.2509, 0.2719]; afetados=1.152%.
+
+LIMITACOES E CONTROLE
+- Perdas de atendimento registradas na coorte: 0 registros somados entre configuracoes (nao usuarios distintos).
+- Casos com IC superior de outage abaixo de 5%: 92/92.
+- Casos de compromisso validados: 136/136. Incluem referencias/PBO FS40 com desempenho FS20 compartilhado e margem FS40 propria da campanha07; nao sao novas simulacoes de desempenho.
+- Os arquivos com mesmo nome em pngs/csvs contem os pontos das respectivas figuras. metricas.csv contem todos os indicadores/IC; impactos.csv, os grupos; inventario.csv, a proveniencia.
+- Ausencias e configuracoes incompletas constam de disponibilidade.json. Nenhum resultado parcial e apresentado como concluido.
+
+PONTOS INCLUIDOS COM MENOS DE 10000 SNAPSHOTS NA CAMPANHA07:
+Margens e IC95% calculados com as amostras disponiveis; nao houve extrapolacao nem preenchimento.
+ altitude_km  fs_height_m  lf_pct    mode  margin_snapshots
+         340           40      20 PBO50km              9765
+         340           40      20 PBO60km              9754
+         340           40      20 PBO70km              9749
+         340           40      20 PBO80km              9745
+
+COMPARACAO PAREADA HO30 MENOS PBO100 (limites maximos, nao mesma protecao do FS)
+ altitude_km  fs_height_m  lf_pct       metric          comparison  difference  ci95_low  ci95_high  paired_snapshot_bootstrap
+         340           20      20 p5_se_bps_hz HO30 minus PBO100km    0.025036  0.023350   0.026406                       True
+         340           20      20   outage_pct HO30 minus PBO100km   -0.145434 -0.155605  -0.135171                       True
+         340           40      20 p5_se_bps_hz HO30 minus PBO100km    0.024960  0.023313   0.026377                       True
+         340           40      20   outage_pct HO30 minus PBO100km   -0.145605 -0.155753  -0.135326                       True
+         340           20      50 p5_se_bps_hz HO30 minus PBO100km    0.017710  0.017139   0.018237                       True
+         340           20      50   outage_pct HO30 minus PBO100km   -0.411027 -0.422135  -0.399706                       True
+         340           40      50 p5_se_bps_hz HO30 minus PBO100km    0.017725  0.017146   0.018244                       True
+         340           40      50   outage_pct HO30 minus PBO100km   -0.411437 -0.422572  -0.400088                       True
+         525           20      20 p5_se_bps_hz HO30 minus PBO100km    0.051605  0.049048   0.053995                       True
+         525           20      20   outage_pct HO30 minus PBO100km   -0.165008 -0.179098  -0.151321                       True
+         525           40      20 p5_se_bps_hz HO30 minus PBO100km    0.051782  0.049162   0.054117                       True
+         525           40      20   outage_pct HO30 minus PBO100km   -0.164725 -0.178838  -0.150981                       True
+         525           20      50 p5_se_bps_hz HO30 minus PBO100km    0.020760  0.020019   0.021495                       True
+         525           20      50   outage_pct HO30 minus PBO100km   -0.467275 -0.482908  -0.452100                       True
+         525           40      50 p5_se_bps_hz HO30 minus PBO100km    0.020769  0.020040   0.021512                       True
+         525           40      50   outage_pct HO30 minus PBO100km   -0.467727 -0.483309  -0.452648                       True
+Para P5 EE, diferenca positiva favorece HO30; para outage, diferenca negativa favorece HO30. IC pontuais sem ajuste de comparacoes multiplas.

@@ -1,0 +1,11 @@
+{
+  "source": "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\observacoes.csv",
+  "sha256": "31e62d3baf537e1aaf75c909ed719bf7b709d55791d1ccbb1d28bdc7f705ca2b",
+  "source_unchanged": true,
+  "population": "5000 evaluation snapshots per scenario; four LF/height scenarios per altitude",
+  "bins": "10 descriptive pooled-angle quantile bins, separately per altitude",
+  "estimate": "Equal-weight average of four within-bin scenario probabilities, critical means INR initial > -6 dB",
+  "grey_band": "Q1-Q3 of four scenario probabilities, not confidence interval",
+  "intervals": "Same construction as PIBIC: Clopper-Pearson per scenario, alpha=0.05/4, average endpoints. Pointwise across bins, not simultaneous across the whole curve. Not bootstrap.",
+  "caveat": "Angular distribution and empty-bin risk are not plotted. No extrapolation or assumed zeros. This aggregated description masks LF-specific differences."
+}

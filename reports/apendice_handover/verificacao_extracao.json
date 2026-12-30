@@ -1,0 +1,130 @@
+{
+  "reference_commit": "d6a13e2d67859ca5e5f5a8a1960aa67770954c33",
+  "extraction_date": "2026-11-21",
+  "original_files_unchanged": true,
+  "literal_listings_verified": true,
+  "listing_count": 12,
+  "source_line_count": 258,
+  "tex_sha256": "c50a1892bd12f5a4e417a47420f604e6f166138106a7fa082f6913d805d2eea3",
+  "source_sha256": {
+    "sharc/interference_aware_handover_v2.py": "8f68800c659951c5fb5b8b0d0fd5b3abd91839d48aa55b3f8857c8bd5d8f306d",
+    "sharc/cochannel_handover.py": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+    "sharc/topology/topology_imt_mss_dc.py": "442ff75c70e6326a279560ed613ac74d0eaa6cb62ef7c8674f94bbcd09945cb2",
+    "sharc/simulation_downlink.py": "83de15025bf9f392f334b4f2e47c39b85864ee75d0aa4c64bc6167e9277e3bd0",
+    "sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/generate.py": "a466c964ca6d8da16298757eb5d4a8e4f7b33e20dc9a7c4ebc12441d06db9e7b",
+    "sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/base_input.yaml": "a1dad69f8ee64778b8adb2c2157e8283c54d5d8edb5d903f1c3ab4737dabddf4",
+    "sharc/campaigns/08_TCC2_DC_MSS_performance/Scripts/base_input.yaml": "2d7f6fe6f6c5438cb0ad92b309df3078869a4223fafb0bd4d8f691f4a7e2de39"
+  },
+  "listings": [
+    {
+      "path": "sharc/interference_aware_handover_v2.py",
+      "function": "select_triggered_links",
+      "first_line": 62,
+      "last_line": 70,
+      "label": "lst:ho-ranking",
+      "source_sha256": "8f68800c659951c5fb5b8b0d0fd5b3abd91839d48aa55b3f8857c8bd5d8f306d",
+      "excerpt_sha256": "4f304209c0308e5f237e5604e5dd6e38c0a8206117e7debfb0beda5fc5d1d757"
+    },
+    {
+      "path": "sharc/interference_aware_handover_v2.py",
+      "function": "run_inr_handover",
+      "first_line": 145,
+      "last_line": 178,
+      "label": "lst:ho-controle",
+      "source_sha256": "8f68800c659951c5fb5b8b0d0fd5b3abd91839d48aa55b3f8857c8bd5d8f306d",
+      "excerpt_sha256": "0d8bbbb95eb08d84e0c703f43a144cc5c1ce57990cd57b3e086b98219eb0b967"
+    },
+    {
+      "path": "sharc/topology/topology_imt_mss_dc.py",
+      "function": "TopologyImtMssDc.get_satellite_pointing",
+      "first_line": 532,
+      "last_line": 537,
+      "label": "lst:ho-populacao",
+      "source_sha256": "442ff75c70e6326a279560ed613ac74d0eaa6cb62ef7c8674f94bbcd09945cb2",
+      "excerpt_sha256": "0924c1e505c9e5f163a576cb5a20938e9e3d1a15501affff0ce30335e50ad888"
+    },
+    {
+      "path": "sharc/cochannel_handover.py",
+      "function": "CochannelHandover.evaluate",
+      "first_line": 331,
+      "last_line": 360,
+      "label": "lst:ho-elegibilidade",
+      "source_sha256": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+      "excerpt_sha256": "8a3f21d2e63ed691115c6eebf6210ab238df0c89bac09264dd7ebcef22cdcc18"
+    },
+    {
+      "path": "sharc/cochannel_handover.py",
+      "function": "CochannelHandover.evaluate",
+      "first_line": 371,
+      "last_line": 387,
+      "label": "lst:ho-tentativa",
+      "source_sha256": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+      "excerpt_sha256": "f269d64d23866db5a13c78ffa2bb7a746f7a97f797b7f4e96834682b94fe0562"
+    },
+    {
+      "path": "sharc/cochannel_handover.py",
+      "function": "CochannelHandover.physical",
+      "first_line": 284,
+      "last_line": 315,
+      "label": "lst:ho-fisica",
+      "source_sha256": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+      "excerpt_sha256": "f1bbd1bf6c0b40a0886b158579dfedbb613cf64444c245bf3101f5343a8d8741"
+    },
+    {
+      "path": "sharc/interference_aware_handover_v2.py",
+      "function": "choose_minimum_interference_target",
+      "first_line": 92,
+      "last_line": 125,
+      "label": "lst:ho-minimo",
+      "source_sha256": "8f68800c659951c5fb5b8b0d0fd5b3abd91839d48aa55b3f8857c8bd5d8f306d",
+      "excerpt_sha256": "051d3301b72cca5b7335ca0cc3c128664342393a91357ac29341a6382110c508"
+    },
+    {
+      "path": "sharc/interference_aware_handover_v2.py",
+      "function": "run_inr_handover",
+      "first_line": 179,
+      "last_line": 200,
+      "label": "lst:ho-aceitacao",
+      "source_sha256": "8f68800c659951c5fb5b8b0d0fd5b3abd91839d48aa55b3f8857c8bd5d8f306d",
+      "excerpt_sha256": "45535397a451170fc484cae0a420f822dd87ea04ce93729b359eaf7bd618e14e"
+    },
+    {
+      "path": "sharc/cochannel_handover.py",
+      "function": "CochannelHandover.apply",
+      "first_line": 389,
+      "last_line": 402,
+      "label": "lst:ho-aplicacao",
+      "source_sha256": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+      "excerpt_sha256": "02cf692bf888e774259a5c20a286b5f70a52d833f9d77c0a4ad419414f3ed7a6"
+    },
+    {
+      "path": "sharc/topology/topology_imt_mss_dc.py",
+      "function": "TopologyImtMssDc.reassign_service_grid_rows",
+      "first_line": 1003,
+      "last_line": 1043,
+      "label": "lst:ho-geometria",
+      "source_sha256": "442ff75c70e6326a279560ed613ac74d0eaa6cb62ef7c8674f94bbcd09945cb2",
+      "excerpt_sha256": "01278422a8b0eb301777f1f276f94d0dd0765a17377eccee3d41a0f126be50a3"
+    },
+    {
+      "path": "sharc/cochannel_handover.py",
+      "function": "CochannelHandover.sync_geometry",
+      "first_line": 271,
+      "last_line": 282,
+      "label": "lst:ho-sincronizacao",
+      "source_sha256": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+      "excerpt_sha256": "04da4c5e2063af410facd29e275d2a89417cd8f3c2bfb6cee0fbf9d79c790469"
+    },
+    {
+      "path": "sharc/cochannel_handover.py",
+      "function": "CochannelHandover.run",
+      "first_line": 563,
+      "last_line": 569,
+      "label": "lst:ho-final",
+      "source_sha256": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6",
+      "excerpt_sha256": "4d38e001b3a7638f9f9e05d1a205d0abf78b46cef782ff9541396137a9287227"
+    }
+  ],
+  "latex_compilation": "not performed: no local TeX engine available",
+  "integration": "listings in document preamble; include as first chapter inside apendicesenv"
+}

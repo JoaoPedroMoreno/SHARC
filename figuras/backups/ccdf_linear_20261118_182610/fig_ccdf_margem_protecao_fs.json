@@ -1,0 +1,21 @@
+{
+  "illustrative_only": true,
+  "campaign_data_used": false,
+  "distribution": "Analytical logistic survival function; scale 2.2 dB",
+  "protection_limit_db": -6.0,
+  "exceedance_probability": 0.2,
+  "cases": [
+    {
+      "inr20_db": -9.0,
+      "margin_db": 3.0,
+      "exceedance_at_limit_percent": 6.009056269885429,
+      "criterion_met": true
+    },
+    {
+      "inr20_db": -3.0,
+      "margin_db": -3.0,
+      "exceedance_at_limit_percent": 49.43357429556909,
+      "criterion_met": false
+    }
+  ]
+}

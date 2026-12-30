@@ -1,0 +1,33 @@
+{
+  "sources_sha256": {
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\margem_power_backoff_bootstrap.pdf": "fc1fee6e8525650ac60b93a0558c8b4c32296dd9d2dfaecbacd77ab24c7f5ffd",
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\margem_power_backoff_bootstrap.png": "17d66af8289ec8648e83fe19af4b0f879b42b561031f1e9e505ed5a7e8649d9b",
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\margem_handover_bootstrap.pdf": "002f863226c1dec6c189b8071eb70975bf3455b7d48a3fd80403b797f465325c",
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\margem_handover_bootstrap.png": "0c7a6ef67eb01ff5d2feaa2c46bbfe0d319264ad54c5354400d7390d1d78defa",
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\ho_mudanca_angulos.pdf": "d124bbb681200bfb2533a54bf4e39e9d7002da9f84f6a62d5e9f397a07ebdf5d",
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\ho_mudanca_angulos.png": "45e69ef610c661f9c40da68c03649e873ce252a3d20d3c73feb1cb87b8a389c1",
+    "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\Scripts\\plot_paper_results.py": "f14bebdac84478e21f985a65f744f6c73c3b90476c2033822383ff6787baa3bf",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\figura7_ab_pibic_tcc.py": "affd3e0c0db9a2bc37845bcca0c8bbe73864a5f9fa879ea77e29e9a7ad12d980",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\sensibilidade_limiar.csv": "3918a0857880fefad0668ffd42ea30846803beadf4d8c5ee13afc61e093f7ed0",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\limiares_candidatos.csv": "8e40000cc9862e13a81198a07d77b406408535c21ff10da737f64e7eb4518c7f",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_340km.csv": "b9abdb7f739d8bd01784e326801ff9cde557b3b0d8ee1ddca4d6663da43236b3",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_340km_por_cenario.csv": "9dd2255e1d3bfdda844c3ed2b2a01b8447fede9821dbc3b557d7d7421b4619f7",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_525km.csv": "1cb84ce67c5eb495a14691a1cc043331e7ec0c13c2c34041ca0071dbac4f6975",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\painel_a_pibic\\figura7a_tcc_525km_por_cenario.csv": "1c75b5ea568eab31e9a1902eabd522bd8a830ec28780228cb5339255e45febc7",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\figura7_ab_pibic\\figura7_tcc_340km.png": "9f9a8d8151ba228a78b54cb91f74e8c1d69f154e4c41b21af83dbeaa04638a21",
+    "C:\\GitHub\\SHARC\\reports\\risco_angular_campanha07\\figura7_ab_pibic\\figura7_tcc_525km.png": "cf7119664f11015270affbb5d14c0cd5b52f897ea589113f9abdbcb2106afaaa",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\plot_grupos_pareados.py": "11d1437354fe3f9f3a180ec1e0bda6857e59e927d94de6be2973cfa88dea0762",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\grupos_pareados\\csvs\\metricas_grupos_completas.csv": "baf4150b2bb39559e291b75bba22f320cd86b3ae31efbc8b1b638e2c3edad4dd",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\grupos_pareados\\01_grupos_PBO.png": "da8a0e58a3e933b4e7365a11d86b17875cbbe54a814a6d39285f2e157aef3385",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\grupos_pareados\\02_grupos_HO.png": "e83c0fa962036aff5332121c19589f6cfe3ddd5156ce4ca5d9f0d130a3bab700",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\metricas.csv": "72aca1bfe97303261c47fe0c8117b58447dcb5c8a0af79504de5e9d4397fef16",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\grupos_pareados\\03_panorama_global.png": "312c9a11c1542742c4a6031ae5264101f52478efcec8f72090728792d65662a9",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\graficos.py": "34e16604bf51153e461073e521e1a33a369bbc32b683f1349bd1c02e2c60b2fc",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\compromisso.csv": "935cd3db11121aafdd225ad24708550e7fcdf32d5248ea26af7f6d436dc7c059",
+    "C:\\GitHub\\SHARC\\reports\\desempenho_campanha08\\pngs\\compromisso_protecao_desempenho_FS40.png": "9237aa74547ab8d43523b44f593c2f98010ae3f0b695833a6221fc1626319359"
+  },
+  "originals_unchanged": true,
+  "plots": 9,
+  "diagram": 1,
+  "source_data_recomputed": false
+}

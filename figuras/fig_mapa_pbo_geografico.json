@@ -1,0 +1,27 @@
+{
+  "source": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\Scripts\\base_input.yaml",
+  "distance_km": 50,
+  "grid_seed": 838,
+  "altitude_km": 340.0,
+  "cell_radius_m": 25803,
+  "service_countries": [
+    "Argentina",
+    "Bolivia",
+    "Brazil",
+    "Chile",
+    "Colombia",
+    "Ecuador",
+    "Peru",
+    "Uruguay",
+    "Venezuela",
+    "Guyana",
+    "Suriname"
+  ],
+  "grid_cells": 10079,
+  "eligible_pbo_cells": 92,
+  "shapefile": "C:\\GitHub\\SHARC\\sharc\\data\\countries\\ne_110m_admin_0_countries.shp",
+  "grid_matches_sharc": true,
+  "classification_matches_zone_precedence": true,
+  "zero_distance_selects_none": true,
+  "description": "Illustrative randomized grid, before satellite selection and LF activity. Cell footprints clipped for display only; center determines eligibility. Country boundary resolution is the original SHARC Natural Earth 1:110m dataset."
+}

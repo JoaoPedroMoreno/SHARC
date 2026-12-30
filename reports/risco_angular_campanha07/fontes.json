@@ -1,0 +1,250 @@
+[
+  {
+    "scenario": [
+      340,
+      20,
+      20
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_340_20_20.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF20_Azi90_HO5_2026-11-08_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 2527751150,
+        "mtime_ns": 1794219886422688100
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF20_Azi90_HO5_2026-11-08_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2247790,
+        "mtime_ns": 1794219886445847000
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF20_Azi90_HO5_2026-11-08_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794178377886308400
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF20_Azi90_HO5_2026-11-08_01\\tcc2_manifest.json": {
+        "bytes": 199304,
+        "mtime_ns": 1794219886456074200
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "04b969131783e1d8ab8f8bba1661026e401248bd2651f8b4f57c57de99a77b9e",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      340,
+      40,
+      20
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_340_40_20.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF20_Azi90_HO5_2026-11-09_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 2486234833,
+        "mtime_ns": 1794299129137172300
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF20_Azi90_HO5_2026-11-09_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2247615,
+        "mtime_ns": 1794299129154724700
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF20_Azi90_HO5_2026-11-09_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794256660740512400
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF20_Azi90_HO5_2026-11-09_01\\tcc2_manifest.json": {
+        "bytes": 199745,
+        "mtime_ns": 1794299129162252400
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "d4d40f630376d29ec5d76551f7a16e52b184f9cb5915a5101abb29bac34715ec",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      340,
+      20,
+      50
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_340_20_50.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF50_Azi90_HO5_2026-11-08_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 4413921405,
+        "mtime_ns": 1794301019968076500
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF50_Azi90_HO5_2026-11-08_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2296561,
+        "mtime_ns": 1794301020353077700
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF50_Azi90_HO5_2026-11-08_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794178390281895700
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS20m_LF50_Azi90_HO5_2026-11-08_01\\tcc2_manifest.json": {
+        "bytes": 199304,
+        "mtime_ns": 1794301020362588700
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "d5aaaf01bf90c1de81409135e45922221fff0810bdfa91f37afcf466e87ad1db",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      340,
+      40,
+      50
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_340_40_50.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF50_Azi90_HO5_2026-11-10_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 4116497163,
+        "mtime_ns": 1794446586448103200
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF50_Azi90_HO5_2026-11-10_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2295637,
+        "mtime_ns": 1794446586793179500
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF50_Azi90_HO5_2026-11-10_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794326157176900800
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_340km_FS40m_LF50_Azi90_HO5_2026-11-10_01\\tcc2_manifest.json": {
+        "bytes": 199745,
+        "mtime_ns": 1794446586801810300
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "96374cd6f0c0e2fbea8b09ddb362a7aac8b5f138c7faa37ad5b257d8b666fa1e",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      525,
+      20,
+      20
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_525_20_20.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF20_Azi90_HO5_2026-11-12_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 1543873403,
+        "mtime_ns": 1794515986993272100
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF20_Azi90_HO5_2026-11-12_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2243774,
+        "mtime_ns": 1794515986999789400
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF20_Azi90_HO5_2026-11-12_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794493525437251000
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF20_Azi90_HO5_2026-11-12_01\\tcc2_manifest.json": {
+        "bytes": 197790,
+        "mtime_ns": 1794515987007297000
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "c4ab275cecc8cc034d281b232092fa58c65ed08b03503aa227651619d55cf7be",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      525,
+      40,
+      20
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_525_40_20.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF20_Azi90_HO5_2026-11-13_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 1520825514,
+        "mtime_ns": 1794640442703724200
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF20_Azi90_HO5_2026-11-13_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2243787,
+        "mtime_ns": 1794640442711235600
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF20_Azi90_HO5_2026-11-13_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794618626075223500
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF20_Azi90_HO5_2026-11-13_01\\tcc2_manifest.json": {
+        "bytes": 199935,
+        "mtime_ns": 1794640442719756000
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "13da8542585069df08484eda2f9d078f37ce160a605ba436087d4964445c8f55",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      525,
+      20,
+      50
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_525_20_50.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF50_Azi90_HO5_2026-11-13_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 2158461878,
+        "mtime_ns": 1794594407596236100
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF50_Azi90_HO5_2026-11-13_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2254787,
+        "mtime_ns": 1794594407825976400
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF50_Azi90_HO5_2026-11-13_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794544257025116800
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS20m_LF50_Azi90_HO5_2026-11-13_01\\tcc2_manifest.json": {
+        "bytes": 198784,
+        "mtime_ns": 1794594407835011600
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "b736d86bfb6d324c372ff5303db755e9fb8467a4f0f97dd2f0097ef469958d83",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  },
+  {
+    "scenario": [
+      525,
+      40,
+      50
+    ],
+    "cache": "C:\\GitHub\\SHARC\\sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\plots\\sintese_artigo\\cache\\initial_525_40_50.csv",
+    "sources": {
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_links.delta.jsonl.gz": {
+        "bytes": 2064063112,
+        "mtime_ns": 1794723572439933300
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_snapshots.csv.gz": {
+        "bytes": 2254308,
+        "mtime_ns": 1794723572614945000
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_executed_config.yaml": {
+        "bytes": 4904,
+        "mtime_ns": 1794672290167366400
+      },
+      "D:\\SHARC_outputs\\07_TCC2_DC_MSS_to_FS\\output_tcc2_SA_noPY_525km_FS40m_LF50_Azi90_HO5_2026-11-14_01\\tcc2_manifest.json": {
+        "bytes": 200139,
+        "mtime_ns": 1794723572620462100
+      }
+    },
+    "snapshots": 10000,
+    "csv_sha256": "09fe5b35500aa4420b338fac9a70876afd9b6a6074d06a04e052f93ee7026205",
+    "max_inr_error_db": 2.842170943040401e-14,
+    "population": "HO5 initial state; all snapshots, active interfering links only",
+    "noise_dbm": -95.35120851727237
+  }
+]

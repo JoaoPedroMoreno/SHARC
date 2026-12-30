@@ -1,0 +1,24 @@
+{
+  "configurations": 136,
+  "commits": {
+    "985a630ea651334368285b81746855b53039f4db": {
+      "sharc/simulation.py:scheduler": true,
+      "sharc/simulation.py:calculate_bw_weights": true,
+      "sharc/cochannel_handover.py:physical": "not_in_recorded_commit"
+    },
+    "a1a1a3e46e93ee2803b4cb86dc380fa2270f3dba": {
+      "sharc/simulation.py:scheduler": true,
+      "sharc/simulation.py:calculate_bw_weights": true,
+      "sharc/cochannel_handover.py:physical": true
+    },
+    "42de3d72330329f248cf6d7556158724c70668ee": {
+      "sharc/simulation.py:scheduler": true,
+      "sharc/simulation.py:calculate_bw_weights": true,
+      "sharc/cochannel_handover.py:physical": true
+    }
+  },
+  "snapshots_total": 1359013,
+  "partial_included": 4,
+  "shift_5mhz_db": 7.6342799356293725,
+  "shift_4p5mhz_db": 8.091854841236124
+}

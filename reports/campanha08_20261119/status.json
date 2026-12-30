@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-11-19 13:50:16.467921",
+  "inputs": 46,
+  "completed": 13,
+  "active": 12,
+  "pending": 21,
+  "snapshots": 22298,
+  "forecasts": [
+    {
+      "speed_factor": 1,
+      "hours": 43.61244869927256,
+      "finish": "2026-11-21 09:27:01.283238"
+    },
+    {
+      "speed_factor": 0.8,
+      "hours": 54.5155608740907,
+      "finish": "2026-11-21 20:21:12.487068"
+    },
+    {
+      "speed_factor": 1.2,
+      "hours": 36.34370724939381,
+      "finish": "2026-11-21 02:10:53.814019"
+    }
+  ],
+  "completed_cases": [
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_BASELINE",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_HO10",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_HO15",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_HO20",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_HO25",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_HO30",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_HO5",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_PBO100km",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_PBO10km",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_PBO20km",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_PBO30km",
+    "tcc2_perf_SA_noPY_340km_FS20m_LF50_Azi90_PBO40km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_BASELINE"
+  ],
+  "pending_cases": [
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_HO15",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_HO20",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_HO25",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_HO30",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_HO5",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO100km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO10km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO20km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO30km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO40km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO50km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO60km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO70km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO80km",
+    "tcc2_perf_SA_noPY_525km_FS20m_LF50_Azi90_PBO90km",
+    "tcc2_perf_SA_noPY_525km_FS40m_LF50_Azi90_HO10",
+    "tcc2_perf_SA_noPY_525km_FS40m_LF50_Azi90_HO15",
+    "tcc2_perf_SA_noPY_525km_FS40m_LF50_Azi90_HO20",
+    "tcc2_perf_SA_noPY_525km_FS40m_LF50_Azi90_HO25",
+    "tcc2_perf_SA_noPY_525km_FS40m_LF50_Azi90_HO30",
+    "tcc2_perf_SA_noPY_525km_FS40m_LF50_Azi90_HO5"
+  ]
+}

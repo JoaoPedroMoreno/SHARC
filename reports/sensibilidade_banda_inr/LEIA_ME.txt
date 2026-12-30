@@ -1,0 +1,75 @@
+SENSIBILIDADE DA INR A BANDA DE REFERENCIA
+
+136 configuracoes existentes da campanha 07: 8 referencias, 80 PBO e 48 HO.
+Incluidos os quatro PBO com menos de 10000 snapshots; numeros reais no CSV.
+Nenhuma simulacao ou output original foi modificado. Nao foram gerados graficos.
+
+CONCLUSAO
+A soma cocanal usa densidade uniforme na BANDA ALOCADA, que e 4.5 MHz,
+nao nos 5 MHz nominais. Todos os feixes usam a mesma frequencia de 2155 MHz.
+O canal nominal tem 5 MHz, guard_band_ratio=0.1, RB=0.18 MHz e k=1.
+Numero RB = trunc((1-0.1)*5/0.18) = 25; banda ocupada = 25*0.18 = 4.5 MHz.
+Faixa ocupada: 2152.75 a 2157.25 MHz. FS: 2140.5 a 2169.5 MHz.
+enable_cochannel=True; enable_adjacent_channel=False em todas as configuracoes.
+Existe spectral_mask=MSS no YAML, mas a integracao das emissoes adjacentes
+nao participa desta campanha cocanal. Nao interpretar isso como inexistencia
+fisica de emissoes fora de banda em um transmissor real.
+
+CALCULO
+Cada contribuicao: i_j = w_j * 10^((Ptx_j - coupling_loss_j)/10), em mW.
+w_j = largura de sobreposicao / banda alocada; limitado ao intervalo [0,1].
+Em 29 MHz, w_j=1. Na janela central de 1 MHz, w_j=1/4.5.
+i_agg = soma dos i_j; I_agg,dBm = 10log10(i_agg).
+N_dBm = 10log10(k*T*B_Hz*1000), k=1.38064852e-23, T=728.4471 K.
+N_29MHz = -95.3512085173 dBm; N_1MHz = -109.9751884963 dBm.
+INR_dB = I_agg,dBm - N_dBm. Nao adicionar outra figura de ruido a T.
+
+Hipotese solicitada, uniforme em 5 MHz:
+  INR_1MHz = INR_29MHz + 10log10(29/5) = INR_29MHz + 7.6342799356 dB.
+Conversao coerente com a banda efetivamente alocada, 4.5 MHz:
+  INR_1MHz = INR_29MHz + 10log10(29/4.5) = INR_29MHz + 8.0918548412 dB.
+Diferenca entre as duas hipoteses = 0.4575749056 dB.
+Em cada caso, M_1MHz = M_29MHz - deslocamento, mantendo -6 dB APENAS
+como limite numerico da sensibilidade. Isso nao redefine conformidade normativa.
+
+CSV
+comparacao_inr_29mhz_1mhz.csv contem as duas conversoes explicitamente nomeadas:
+  *_1mhz_hypothesis_5mhz_*: hipotese de 5 MHz pedida, nao a banda alocada.
+  *_1mhz_implemented_4p5mhz_*: banda alocada da implementacao.
+Inclui INR20, margens, IC95%, excedencia, altitude, LF, FS, distancia PBO,
+limite HO, numero de snapshots, origem e commit declarado.
+INR20 e o percentil 80 empirico (inverted_cdf), conferido nos snapshots brutos.
+Uma translacao constante tambem translada exatamente os quantis e IC bootstrap
+existentes; nao foi necessario reamostrar novamente. Margens deslocam no sentido
+oposto. As porcentagens de excedencia foram recalculadas dos snapshots existentes.
+
+RESSALVAS
+1. Janela de 1 MHz deve estar inteiramente dentro da faixa ocupada. Uma janela
+   fora ou na borda nao recebe a mesma potencia. Nao e media sobre os 29 MHz.
+2. Mantidos geometria, ganhos, perdas, temperatura, PBO e associacoes realizadas.
+   Ganhos/perdas sao os mesmos coeficientes de enlace usados pelo simulador,
+   sem introduzir resposta seletiva em frequencia nao modelada.
+3. No HO, gatilho/parada originais usaram INR com ruido de 29 MHz. A conversao
+   nao simula novas decisoes com gatilho de 1 MHz e nao representa o desempenho
+   de um algoritmo HO recalibrado para outra banda.
+4. Emissoes adjacentes ligadas, varios canais ou resposta espectral nao uniforme
+   exigiriam outra integracao. A formula nao e universal.
+5. F.1246 nao foi usada para substituir a F.758-8. O valor -6 dB foi conservado
+   apenas para comparar sensibilidade, sem emitir nova conclusao normativa.
+6. O commit mais antigo declarado nao contem cochannel_handover.py; portanto
+   o commit sozinho nao reconstrui integralmente aquela execucao. O escalonador
+   e o calculo de sobreposicao coincidem nos commits consultados. A auditoria
+   distingue essa verificacao do codigo atual, das configuracoes executadas e
+   das amostras de banda alocada efetivamente exportadas.
+
+TRECHOS DE CODIGO
+sharc/simulation.py:238-246: numero de RB.
+sharc/simulation.py:553-577: scheduler, banda alocada e frequencias comuns.
+sharc/simulation.py:722-758: calculate_bw_weights, integracao retangular.
+sharc/simulation_downlink.py:1459-1462: desvio para CochannelHandover.
+sharc/cochannel_handover.py:162-163: ruido termico do FS.
+sharc/cochannel_handover.py:307-315: contribuicoes cocanais individuais.
+sharc/cochannel_handover.py:566-569: soma linear e INR final.
+
+REPRODUCAO
+python -B reports/desempenho_campanha08/sensibilidade_banda.py

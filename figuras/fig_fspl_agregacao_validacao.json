@@ -4,6 +4,7 @@
     "frequency_mhz": 2155.0,
     "receiver_ground_altitude_m": 200,
     "receiver_antenna_height_m": 20,
+    "minimum_elevation_deg": 5,
     "samples": [
       {
         "altitude_km": 340,
@@ -57,13 +58,6 @@
       }
     ]
   },
-  "aggregation": {
-    "sum_in_linear_units": true,
-    "inactive_contribution_mw": 0,
-    "logarithmic_and_linear_inr_agree": true,
-    "numeric_example_plotted": false,
-    "zero_total_convention": "Iagg and INR are -infinity dB for positive receiver noise"
-  },
   "source_sha256": {
     "sharc\\campaigns\\07_TCC2_DC_MSS_to_FS\\Scripts\\base_input.yaml": "a1dad69f8ee64778b8adb2c2157e8283c54d5d8edb5d903f1c3ab4737dabddf4",
     "sharc\\satellite\\ngso\\constants.py": "cd5644f2c1e30b9a2eb315852fa1e8b90b5aea0a9e5cc744e43adb72a9e2534d",
@@ -71,8 +65,8 @@
     "sharc\\propagation\\propagation_free_space.py": "d1bd278302275c6e9eb7d6ebaf124a4dee874a422879c5decbdce92e13f8e066",
     "sharc\\cochannel_handover.py": "51b086de5b13569a77ef739136e25ef272d258d41aa47c32fc0dad715916a3d6"
   },
-  "script_sha256": "922c6de9334df83c8a1f064a5388c3dfe90643c0da8ba5a643e8860950696069",
-  "git_commit": "42de3d72330329f248cf6d7556158724c70668ee",
+  "script_sha256": "e40cf2fe198a893f0842057a4f4a77857dbd5f4944fc60616b1904c0d8488ac2",
+  "git_commit": "d6a13e2d67859ca5e5f5a8a1960aa67770954c33",
   "numpy": "1.26.4",
   "matplotlib": "3.8.3",
   "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",

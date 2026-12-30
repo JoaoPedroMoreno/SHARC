@@ -28,9 +28,9 @@ def main():
         fig, ax = patterns.setup_axes(20, -60, 2.5)
         if comparison:
             ax.plot(angles, patterns.relative_gain(current, angles), color="#7d858a",
-                    ls=(0, (5, 3)), lw=2, label="2000 MHz | configurado na campanha")
+                    ls=(0, (5, 3)), lw=2, label="2000 MHz | referência para o raio dos feixes")
         ax.plot(angles, patterns.relative_gain(changed, angles), color=patterns.BLUE,
-                lw=2.5, label="2155 MHz | modelo recalculado")
+                lw=2.5, label="2155 MHz | diagrama utilizado nas simulações")
         ax.axhline(-7, color=patterns.RED, ls=(0, (5, 3)), lw=1.3)
         ax.vlines(roots[1], -60, -7, color=patterns.BLUE, ls=(0, (4, 3)), lw=1)
         ax.plot(roots[1], -7, "o", color=patterns.BLUE, ms=6)

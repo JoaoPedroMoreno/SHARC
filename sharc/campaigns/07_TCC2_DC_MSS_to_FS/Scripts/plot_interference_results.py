@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 import numpy as np
 
 from interference_postprocessing import (BOOTSTRAPS, CAMPAIGN, HO, MODES, PBO, SEED,
@@ -82,6 +83,9 @@ def sweeps(rows, output, formats):
                 ax.set_xticks([0]+settings)
                 ax.grid(alpha=.22)
                 handles, labels = ax.get_legend_handles_labels()
+                if field != 'exceedance_pct' and any(r['bootstrap_resamples'] for r in rows):
+                    handles.append(Patch(facecolor='#777777', alpha=.18))
+                    labels.append('IC de 95% (bootstrap)')
                 if any(r['partial'] and r['altitude_km']==altitude and r['mode'].startswith(technique) for r in rows):
                     handles.append(Line2D([],[],marker='D',color='none',markeredgecolor='#555555',markerfacecolor='white'))
                     labels.append('Execu\u00e7\u00e3o parcial')
@@ -111,6 +115,7 @@ def operation(cases, rows, output, formats):
         save_figure(fig,output/'handover'/f'trocas_ganho_{group[0]}km_FS{group[1]}m_LF{group[2]}',formats)
         reasons=sorted(set().union(*(c.stops for c in selected)))
         labels={'PROTECTION_REACHED':'Prote\u00e7\u00e3o atingida','MAX_HANDOVERS':'Limite de trocas',
+                'ACCEPTED_LIMIT':'Limite de trocas',
                 'SEARCH_EXHAUSTED':'Busca esgotada','DISABLED':'Desativado'}
         fig,ax=plt.subplots(figsize=(7.2,4))
         bottom=np.zeros(len(selected))

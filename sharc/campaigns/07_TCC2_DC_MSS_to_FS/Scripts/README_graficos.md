@@ -5,10 +5,36 @@ nao alteram os inputs e nao escrevem nos outputs brutos.
 Execute com o ambiente Python do SHARC (numpy, matplotlib, PyYAML).
 Os comandos abaixo podem ser usados a partir da raiz do repositorio.
 
-## Todos os graficos principais
+## Sintese para o TCC (preferida)
 
 ```powershell
-python sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/run_plots.py
+python sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/plot_paper_results.py --stage all
+```
+
+`run_plots.py` tambem chama esta sintese por padrao.
+
+Produz `plots/sintese_artigo` e `plots/figuras_sintese_campanha07.zip`:
+duas figuras de margem (HO e PBO), cada uma com dois paineis de altitude
+e quatro curvas FS/LF; mais quatro figuras angulares condensadas inspiradas
+na campanha PIBIC. Marcas de graduacao dos eixos apontam para dentro.
+Nao anota os tamanhos das quatro execucoes PBO parciais nas figuras, mas
+mantem os tamanhos reais no bootstrap e nas tabelas de rastreabilidade.
+
+`--stage margins` regenera so as margens usando o cache bootstrap validado;
+`--stage extract` extrai os estados iniciais de HO5 dos oito cenarios;
+`--stage angles` usa as tabelas antes/depois existentes e o cache inicial.
+Para alterar somente a apresentacao, `--stage render` redesenha as seis
+figuras a partir dos CSVs derivados ja validados, sem reler os arquivos
+brutos do disco D nem recalcular bootstrap. Use `all` para fontes novas.
+Requer tambem pandas e SciPy. As tabelas completas antes/depois do item
+"Angulos e geometria" devem existir para a sintese das trocas aceitas.
+O arquivo `LEIA_ME.md` gerado distingue IC bootstrap, dispersao P5-P95 e
+risco angular exploratorio. Nao aplica limiares EESS do PIBIC ao FS.
+
+## Colecao detalhada anterior (opcional)
+
+```powershell
+python sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/plot_interference_results.py
 ```
 
 O destino de leitura vem de `base_input.yaml`: atualmente
@@ -80,7 +106,10 @@ python sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/plot_handover_geometry.py --
 
 Esta segunda etapa e demorada: le os arquivos comprimidos de links em fluxo,
 sem extrair/copiar os arquivos brutos e sem carregar arquivos de usuarios.
-Usa o decodificador DELTA existente no SHARC, preservando estados completos.
+Aplica as mesmas atualizacoes DELTA do SHARC, materializando apenas os enlaces
+necessarios as decisoes. A equivalencia foi testada contra o leitor original,
+incluindo 291 estados reais de 20 snapshots HO30. `isal` e `orjson` sao
+aceleradores opcionais de leitura; sem eles, usa gzip/json da biblioteca padrao.
 Relaciona eventos e links por snapshot, beam, celula, satelite e passo:
 o estado anterior e o imediatamente anterior a troca, nao necessariamente
 o inicio do snapshot. Falta de correspondencia causa erro explicito.
@@ -105,6 +134,21 @@ python sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/plot_handover_geometry.py --
 As previas recebem sufixo explicito com o limite de snapshots.
 Metricas de SNR, SINR, P5, eficiencia espectral e outage dos UEs nao sao
 inventadas a partir desta campanha sem desempenho; pertencem a campanha 08.
+
+## Validacao e pacote final
+
+Depois de gerar os dois conjuntos completos em PNG e PDF:
+
+```powershell
+python sharc/campaigns/07_TCC2_DC_MSS_to_FS/Scripts/package_results.py
+```
+
+Confere a matriz de 136 configuracoes, os parametros do bootstrap, a inversao
+do IC da margem, os totais de decisoes/trocas dos 48 HO e os 192 pares PNG/PDF.
+Gera um indice e `plots/graficos_campanha07.zip` com figuras e tabelas-resumo.
+Os CSVs extensos das decisoes permanecem em `plots/handover_geometria`;
+nao sao duplicados no ZIP. Os ICs bootstrap sao de INR20/M20; os demais graficos
+sao distribuicoes, contagens ou associacoes empiricas, sem IC adicional.
 
 ## Transferencia dos outputs
 

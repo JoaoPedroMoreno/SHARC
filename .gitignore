@@ -5,6 +5,29 @@
 /sharc/campaigns/*/output
 /sharc/campaigns/*/input
 /sharc/campaigns/*/output_dl
+/sharc/campaigns/*/outputs/
+
+# TCC: generated plots and caches, not scripts or documentation
+/sharc/campaigns/0[78]_TCC2_*/plots/**
+!/sharc/campaigns/0[78]_TCC2_*/plots/**/
+!/sharc/campaigns/0[78]_TCC2_*/plots/**/*.py
+!/sharc/campaigns/0[78]_TCC2_*/plots/**/*.md
+/reports/**/*.csv
+/reports/**/*.csv.gz
+/reports/**/*.npz
+/reports/**/*.pkl
+/reports/**/cache/
+/figuras_defesa_extra/pares/
+/figuras_defesa_extra/csvs/
+/figuras_defesa_extra/*.zip
+
+# Local validation runs and temporary dependencies
+/tmp/tcc*_plot_deps/
+/tmp/tcc2*.gz
+/tmp/tcc2*/**/*.csv
+/tmp/tcc2*/**/*.gz
+/tmp/tcc2*/**/*.json
+
 /sharc/terrain_tests
 /sharc/gui
 

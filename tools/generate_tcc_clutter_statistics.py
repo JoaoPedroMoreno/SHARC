@@ -139,17 +139,21 @@ def style_axes(ax, small=False):
     ax.xaxis.set_minor_locator(MultipleLocator(10 if small else 5))
     fmt = FuncFormatter(lambda x, _: f"{x:g}".replace(".", ","))
     ax.yaxis.set_major_formatter(fmt)
-    ax.tick_params(labelsize=12 if small else 15, colors="#354650")
+    ax.tick_params(which="both", direction="in", top=True, right=True,
+                   labelsize=12 if small else 15, colors="#354650")
+    ax.tick_params(which="major", length=5)
+    ax.tick_params(which="minor", length=3)
     for spine in ax.spines.values():
+        spine.set_visible(True)
         spine.set_color("#354650")
         spine.set_linewidth(.9)
 
 
 def plot(profiles, elevation, curves, out):
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 16,
+    plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 16,
                          "axes.labelsize": 17, "legend.fontsize": 15,
                          "text.color": "#354650", "axes.labelcolor": "#354650",
-                         "mathtext.fontset": "dejavusans", "pdf.fonttype": 42,
+                         "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42,
                          "ps.fonttype": 42})
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.7))
     fig.subplots_adjust(left=.075, right=.985, bottom=.155, top=.72, wspace=.25)
@@ -206,9 +210,26 @@ def plot(profiles, elevation, curves, out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "figuras")
+    parser.add_argument("--from-csv", action="store_true",
+                        help="Restyle existing curves without recalculating the model")
     args = parser.parse_args()
     out = args.output_dir
     out.mkdir(parents=True, exist_ok=True)
+    if args.from_csv:
+        profiles = json.loads((out / "fig_clutter_p2108_validacao.json").read_text(encoding="utf-8"))["profiles"]
+        saved = np.genfromtxt(out / "fig_clutter_p2108_curvas.csv", delimiter=",", names=True)
+        curves = {}
+        elevation = None
+        for spec in profiles:
+            for p in PERCENTILES:
+                rows = saved[(saved["fs_height_m"] == spec["height_m"]) &
+                             (saved["percentile_percent"] == p*100)]
+                if elevation is None:
+                    elevation = rows["elevation_deg"]
+                np.testing.assert_array_equal(elevation, rows["elevation_deg"])
+                curves[(spec["height_m"], p)] = rows["conditional_clutter_db"]
+        plot(profiles, elevation, curves, out)
+        return
     profiles, checked, sources = read_profiles()
     before = {str(p.relative_to(ROOT)): digest(p) for p in sources}
     model = PropagationClutterLoss(np.random.RandomState(SEED))

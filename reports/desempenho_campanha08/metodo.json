@@ -1,0 +1,14 @@
+{
+  "version": "paired-snapshot-exact-inverse-cdf-v1",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20260727,
+  "bootstrap_unit": "snapshot inteiro, mesmos pesos para referencia e mitigacao",
+  "cohort": "usuarios ativos e atendidos na referencia FS20, IDs/posicoes/hash de populacao verificados",
+  "quantile": "inverted_cdf: menor valor com CDF empirica >= p; cada usuario-snapshot tem peso 1",
+  "ci": "percentis 2.5 e 97.5 das estimativas bootstrap; intervalos pontuais, sem correcao multipla",
+  "outage": "SINR < -6 dB; nao reutiliza sinr_outage exportado (-10 dB)",
+  "spectral_efficiency": "proxy exportada pelo SHARC, validada contra downlink SINR_min/max e attenuation_factor",
+  "cdf": "ECDF; vertices reduzidos para desenho, estatisticas e bootstrap usam todos os registros",
+  "tradeoff": "margem07 e desempenho08: configuracoes, sementes, hashes de contribuicoes e INR conferidos; diferencas no hash global de realizacao reportadas, sem presumir pareamento integral entre campanhas; IC marginais",
+  "source_writes": false
+}

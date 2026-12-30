@@ -1,0 +1,506 @@
+% Extracao: 2026-11-21. HEAD de referencia: d6a13e2d67859ca5e5f5a8a1960aa67770954c33
+% Arquivo UTF-8 para UnBTeX/abnTeX2. Nao e um documento autonomo.
+% Dependencia no PREAMBULO do documento principal (se ainda nao carregada):
+%   \usepackage{listings}
+% Nao requer minted, shell-escape, arquivos Python ou caminhos locais.
+% Inclusao como PRIMEIRO apendice (a letra A e atribuida pela classe):
+%   \begin{apendicesenv}
+%   \partapendices
+%   \include{apendice_implementacao_handover}
+%   \end{apendicesenv}
+% Se apendicesenv ja existir, adicionar apenas o include dentro dele.
+% Nao incluir \appendix ou redefinir o contador chapter neste arquivo.
+% Os numeros a esquerda sao as linhas ORIGINAIS dos arquivos Python.
+% As quebras visuais de linhas longas nao alteram o codigo transcrito.
+
+\chapter{Implementação do algoritmo de handover}
+\label{ap:implementacao_handover}
+
+\begingroup
+\renewcommand{\lstlistingname}{Código}
+\lstdefinestyle{tccHandoverPython}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  stringstyle=\ttfamily,
+  numbers=left,
+  numberstyle=\tiny\ttfamily,
+  stepnumber=1,
+  numbersep=8pt,
+  numberblanklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  showspaces=false,
+  showtabs=false,
+  tabsize=4,
+  breaklines=true,
+  breakatwhitespace=false,
+  breakautoindent=true,
+  breakindent=1em,
+  frame=tb,
+  framerule=0.3pt,
+  framesep=5pt,
+  xleftmargin=3em,
+  framexleftmargin=0.3em,
+  captionpos=t,
+  aboveskip=0.8\baselineskip,
+  belowskip=0.8\baselineskip,
+  mathescape=false,
+  texcl=false
+}
+
+Este apêndice apresenta os trechos essenciais da implementação do
+\textit{handover} não temporal utilizada no modo cocanal
+\texttt{COCHANNEL\_INR}. As transcrições preservam o código da cópia
+consultada do SHARC, inclusive nomes, comentários e indentação. São
+fragmentos de funções existentes, não um programa independente; os
+trechos omitidos não são substituídos por pseudocódigo.
+
+A entrada ocorre em
+\texttt{\detokenize{SimulationDownlink.calculate_external_interference}},
+no arquivo \texttt{\detokenize{sharc/simulation_downlink.py}}, que chama
+\texttt{\detokenize{CochannelHandover.run}} para esse modo de avaliação.
+Essa rotina obtém as contribuições iniciais com
+\texttt{\detokenize{self.physical(advance_rng=True)}} e fornece ao
+controlador \texttt{\detokenize{run_inr_handover}} os métodos
+\texttt{evaluate}, \texttt{apply} e \texttt{record_step}.
+O procedimento atua dentro de um único \textit{snapshot}, sem modelar
+deslocamento temporal entre as reassociações.
+
+\section{Identificação dos maiores interferentes e controle da busca}
+\label{sec:ap-ho-selecao}
+
+As contribuições individuais são armazenadas em potência linear (mW).
+A ordenação é decrescente, com desempate pelo identificador do feixe.
+O conjunto dos \texttt{top\_k} maiores contribuintes é fixado no estado
+inicial. A cada iteração, a ordem dos integrantes ainda pendentes é
+avaliada novamente com as potências atualizadas; novos feixes não são
+adicionados ao conjunto inicial.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/interference_aware_handover_v2.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{select_triggered_links}}; linhas 62--70.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=62,caption={Ordenação inicial dos maiores contribuintes.},label={lst:ho-ranking}]
+def select_triggered_links(
+    link_powers_linear_mw: dict[int, float], top_k: int, trigger_mode: str,
+    geometric_rule: Callable[[int], bool] | None = None,
+) -> list[int]:
+    """Return stable link order selected by the configured research trigger."""
+    ranked = sorted(link_powers_linear_mw, key=lambda i: (-link_powers_linear_mw[i], i))
+    mode = trigger_mode.upper()
+    if mode == "ORACLE_TOP_K":
+        return ranked[:top_k]
+\end{lstlisting}
+O gatilho cocanal é a INR agregada superior ao limiar configurado,
+igual a $-6$~dB nos parâmetros-base consultados. O contador
+\texttt{accepted} limita reassociações efetivamente aceitas, enquanto
+\texttt{processed\_cells} impede uma segunda investigação da mesma
+célula no \textit{snapshot}. A busca termina ao alcançar a proteção,
+atingir o limite de trocas ou esgotar o conjunto pendente.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/interference_aware_handover_v2.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{run_inr_handover}}; linhas 145--178.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=145,caption={Gatilho por INR, condições de parada e seleção da próxima célula.},label={lst:ho-controle}]
+    powers = dict(link_powers)
+    initial = select_triggered_links(powers, config.top_k, "ORACLE_TOP_K")
+    pending = set(initial)
+    processed_cells = set()
+    accepted = examined = attempts = candidates_count = 0
+    decisions = []
+
+    def inr():
+        total = sum(powers.values())
+        return 10 * np.log10(total) - noise_dbm if total > 0 else -np.inf
+
+    while True:
+        if not config.enabled:
+            reason = "BASELINE"
+            break
+        if inr() <= config.inr_threshold_db:
+            reason = "PROTECTION_REACHED"
+            break
+        if accepted >= config.max_handovers_per_snapshot:
+            reason = "ACCEPTED_LIMIT"
+            break
+        if not pending:
+            reason = "SEARCH_EXHAUSTED"
+            break
+        row = min(pending, key=lambda r: (-powers[r], r))
+        pending.remove(row)
+        cell = int(cell_ids[row])
+        if cell in processed_cells:
+            continue
+        processed_cells.add(cell)
+        examined += 1
+        candidates = tuple(evaluate(row))
+        candidates_count += len(candidates)
+        attempts += bool(candidates)
+\end{lstlisting}
+Nos geradores da campanha do TCC, \texttt{top\_k} e
+\texttt{max\_handovers\_per\_snapshot} recebem o mesmo limite do caso
+simulado (5, 10, 15, 20, 25 ou 30). Isso não obriga a execução desse
+número de trocas. O contador \texttt{attempts} é incrementado quando a
+célula possui ao menos um candidato efetivamente avaliado; ele não
+equivale ao número de satélites percorridos no laço.
+\section{Satélites candidatos e restrições de atendimento}
+\label{sec:ap-ho-candidatos}
+
+Durante a preparação geométrica do \texttt{SERVICE\_GRID}, a população
+de candidatos combina a elegibilidade espacial da malha com a condição
+\texttt{sat\_is\_active\_if}. Não se trata de admitir indiscriminadamente
+todos os satélites da constelação.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/topology/topology_imt_mss_dc.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{TopologyImtMssDc.get_satellite_pointing}}; linhas 532--537.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=532,caption={Interseção das condições de elegibilidade dos satélites.},label={lst:ho-populacao}]
+            # Handover targets must satisfy both existing notions of
+            # availability: SERVICE_GRID eligibility and sat_is_active_if.
+            candidate_mask = np.isin(
+                eligible_sats_idx, active_satellite_idxs)
+            candidate_satellite_indices = eligible_sats_idx[candidate_mask]
+            candidate_elevations = all_elevations[:, candidate_mask]
+\end{lstlisting}
+Para a célula examinada, o satélite servidor atual é excluído da
+busca. Cada alternativa deve atender à elevação mínima de serviço
+tanto no centro da célula quanto na posição do usuário, respeitar a
+perda máxima de elevação permitida e, quando configurado, o limite de
+feixes ativos por satélite. A associação direta entre índice do feixe e
+índice do usuário corresponde à configuração validada com
+\texttt{k=k\_m=1}.
+
+Nos arquivos-base das campanhas 07 e 08 consultados,
+\texttt{max\_active\_beams\_per\_satellite} é \texttt{null}, portanto
+não há teto de capacidade ativo nessa verificação; a perda máxima
+permitida de elevação é $90^\circ$. A existência dessas verificações no
+código não significa que limites mais restritivos tenham sido aplicados
+às simulações.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/cochannel_handover.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{CochannelHandover.evaluate}}; linhas 331--360.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=331,caption={Verificação das restrições para cada satélite alternativo.},label={lst:ho-elegibilidade}]
+    def evaluate(self, row):
+        t = self.t
+        state = t._service_grid_snapshot
+        cell = t.beam_grid_idx[row]
+        original = int(t.serving_satellite_idx[row])
+        elevation = float(t.beam_ground_elev_angles[row])
+        minimum = t.orbit_params.beam_positioning.service_grid.minimum_service_angle
+        capacity = self.cfg.max_active_beams_per_satellite
+        user_position = xyz(self.s.ue)[row]
+        satellites, counts = np.unique(t.serving_satellite_idx[self.active], return_counts=True)
+        occupancies = dict(zip(satellites, counts))
+        result = []
+        for column, satellite in enumerate(state["candidate_satellite_indices"]):
+            satellite = int(satellite)
+            if satellite == original:
+                continue
+            target_elevation = float(state["candidate_elevations_deg"][cell, column])
+            occupancy = int(occupancies.get(satellite, 0))
+            delta = state["candidate_positions_enu"][column] - user_position
+            user_elevation = float(np.degrees(np.arcsin(np.clip(
+                np.dot(delta, self.s._tcc2_ue_up[row]) / np.linalg.norm(delta), -1, 1))))
+            reason = "EVALUATED"
+            if target_elevation < minimum:
+                reason = "SERVICE_ELEVATION"
+            elif elevation - target_elevation > self.cfg.max_service_elevation_loss_deg:
+                reason = "ELEVATION_LOSS"
+            elif capacity is not None and occupancy >= capacity:
+                reason = "SATELLITE_CAPACITY"
+            elif user_elevation < minimum:
+                reason = "USER_SERVICE_ELEVATION"
+\end{lstlisting}
+\section{Avaliação física das alternativas}
+\label{sec:ap-ho-avaliacao}
+
+O fragmento seguinte continua a mesma função após a preparação dos
+campos de registro, omitida por não participar da decisão. Para cada
+candidato elegível, o código realiza uma reassociação temporária,
+atualiza a geometria e recalcula as potências interferentes. O bloco
+\texttt{finally} restaura o servidor original mesmo se a avaliação
+falhar. A previsão completa é guardada para conferir a aplicação
+posterior da alternativa escolhida.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/cochannel_handover.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{CochannelHandover.evaluate}}; linhas 371--387.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=371,caption={Avaliação temporária do candidato e restauração da associação original.},label={lst:ho-tentativa}]
+            if reason == "EVALUATED":
+                try:
+                    t.reassign_service_grid_rows([row], [satellite])
+                    self.sync_geometry()
+                    powers = self.physical()
+                    physical = self.metrics(row)
+                    self.forecasts[row, satellite] = powers
+                    result.append(CandidateEvaluation(satellite, target_elevation, powers[row]))
+                    entry.update(i_link_mw=powers[row], iagg_mw=sum(powers.values()))
+                    for key in ("tx_gain_dbi", "rx_gain_dbi", "path_loss_db", "coupling_loss_db",
+                                "tx_offaxis_deg", "rx_offaxis_deg"):
+                        entry[key] = physical[key]
+                finally:
+                    t.reassign_service_grid_rows([row], [original])
+                    self.sync_geometry()
+            self.candidate_rows.append(entry)
+        return result
+\end{lstlisting}
+O cálculo físico usa os modelos de acoplamento do próprio SHARC e
+os pesos de sobreposição espectral. O estado do gerador aleatório de
+propagação é reproduzido nas avaliações para manter o pareamento dos
+sorteios com o estado inicial; isso não congela as perdas dependentes
+da geometria. O código também verifica a preservação da população de
+caminhos de propagação. A parte final expressa cada contribuição em mW.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/cochannel_handover.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{CochannelHandover.physical}}; linhas 284--315.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=284,caption={Reavaliação do acoplamento e das contribuições interferentes.},label={lst:ho-fisica}]
+    def physical(self, *, advance_rng=False):
+        s = self.s
+        if not len(self.active):
+            return {}
+        rng = s.propagation_system.random_number_gen
+        saved = rng.get_state()
+        rng.set_state(self.random_state)
+        try:
+            coupling = s.calculate_coupling_loss_system_imt(s.system, s.bs, True)
+        finally:
+            if not advance_rng:
+                rng.set_state(saved)
+        mask = s.paths_between_imt_and_sys.mask.copy()
+        if self.initial_mask is None:
+            self.initial_mask = mask
+        elif not np.array_equal(mask, self.initial_mask):
+            raise RuntimeError("Handover changed propagation path population; RNG replay would not be paired")
+        s.coupling_loss_imt_system = coupling
+        self.metric_cache = (
+            s.bs.geom.get_off_axis_angle(s.system.geom)[:, 0],
+            s.system.geom.get_off_axis_angle(s.bs.geom)[0],
+            s.system.geom.get_3d_distance_to(s.bs.geom)[0])
+        powers = {}
+        for row in self.active:
+            users = s.link[row]
+            weights = s.calculate_bw_weights(s.ue.bandwidth[users], s.ue.center_freq[users],
+                                             s.param_system.bandwidth, s.param_system.frequency)
+            received = weights * 10 ** (0.1 * (s.bs.tx_power[row] - coupling[row, 0]))
+            powers[int(row)] = float(np.sum(received)) if mask[0, row] else 0.0
+        if not all(np.isfinite(v) and v >= 0 for v in powers.values()):
+            raise RuntimeError("Nonfinite cocanal contribution")
+        return powers
+\end{lstlisting}
+\section{Escolha da alternativa de menor interferência}
+\label{sec:ap-ho-escolha}
+
+A função de seleção recebe apenas as alternativas avaliadas, repete
+as verificações indicadas abaixo e escolhe a menor contribuição
+interferente individual. O desempate utiliza o identificador do
+satélite. A redução é calculada pela razão entre potências lineares,
+convertida para dB. Nos parâmetros-base consultados,
+\texttt{min\_reduction\_db=0.0}; por isso, o controlador acrescenta uma
+verificação de redução estrita antes de confirmar a reassociação.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/interference_aware_handover_v2.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{choose_minimum_interference_target}}; linhas 92--125.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=92,caption={Seleção do satélite com menor contribuição interferente prevista.},label={lst:ho-minimo}]
+def choose_minimum_interference_target(
+    *, beam_row_idx: int, current_satellite_idx: int,
+    current_service_elevation_deg: float, current_i_linear_mw: float,
+    candidates: Iterable[CandidateEvaluation], min_reduction_db: float,
+    max_service_elevation_loss_deg: float,
+) -> TargetDecision:
+    """Choose the eligible candidate with minimum exact predicted I_link."""
+    evaluated = tuple(candidates)
+    eligible = [c for c in evaluated if (
+        current_service_elevation_deg - c.service_elevation_deg
+        <= max_service_elevation_loss_deg
+        and c.satellite_idx != current_satellite_idx
+        and c.i_link_linear_mw >= 0.0
+    )]
+    if not eligible:
+        return TargetDecision(beam_row_idx, current_satellite_idx,
+                              current_satellite_idx, current_i_linear_mw,
+                              current_i_linear_mw, 0.0, False,
+                              "NO_ELIGIBLE_TARGET", evaluated)
+    target = min(eligible, key=lambda c: (c.i_link_linear_mw, c.satellite_idx))
+    if current_i_linear_mw <= 0.0:
+        reduction = 0.0
+    elif target.i_link_linear_mw == 0.0:
+        reduction = np.inf
+    else:
+        reduction = 10.0 * np.log10(current_i_linear_mw / target.i_link_linear_mw)
+    accepted = reduction >= min_reduction_db
+    return TargetDecision(
+        beam_row_idx, current_satellite_idx,
+        target.satellite_idx if accepted else current_satellite_idx,
+        current_i_linear_mw,
+        target.i_link_linear_mw if accepted else current_i_linear_mw,
+        float(reduction), bool(accepted),
+        "ACCEPTED" if accepted else "BELOW_MIN_REDUCTION", evaluated)
+\end{lstlisting}
+De volta ao controlador, a função anterior é chamada com os
+valores do enlace atual e os candidatos retornados por \texttt{evaluate}.
+Os registros intermediários documentam a decisão. A troca somente é
+contabilizada depois de \texttt{apply} confirmar sua aplicação; se
+essa função retornar \texttt{None}, a tentativa não incrementa o limite
+de trocas aceitas.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/interference_aware_handover_v2.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{run_inr_handover}}; linhas 179--200.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=179,caption={Decisão, exigência de redução estrita e contabilização da troca aceita.},label={lst:ho-aceitacao}]
+        decision = choose_minimum_interference_target(
+            beam_row_idx=row, current_satellite_idx=current_satellite(row),
+            current_service_elevation_deg=current_elevation(row),
+            current_i_linear_mw=powers[row], candidates=candidates,
+            min_reduction_db=config.min_reduction_db,
+            max_service_elevation_loss_deg=config.max_service_elevation_loss_deg)
+        event = decision.as_dict()
+        event.pop("candidates")
+        event["cell_id"] = cell
+        event["inr_before_db"] = float(inr())
+        event["aggregate_before_mw"] = sum(powers.values())
+        # Unlike legacy V2, an equal-power change is not an improvement.
+        if decision.accepted and decision.selected_i_linear_mw >= powers[row]:
+            event.update(accepted=False, reason="NO_STRICT_REDUCTION")
+        if event["accepted"]:
+            updated = apply(row, decision)
+            if updated is None:
+                event.update(accepted=False, reason="NO_AGGREGATE_REDUCTION")
+            else:
+                powers = updated
+                accepted += 1
+                record_step(accepted, powers)
+\end{lstlisting}
+\section{Atualização dos enlaces e preservação da célula}
+\label{sec:ap-ho-atualizacao}
+
+A confirmação exige que a previsão reduza a soma de todas as
+contribuições, além da redução individual. Depois da mudança de
+servidor, a interferência é recalculada e comparada numericamente à
+previsão. Se a melhor alternativa individual não reduzir o agregado,
+\texttt{apply} retorna \texttt{None}; nesta implementação, não há uma
+segunda busca pelo próximo melhor candidato da mesma célula.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/cochannel_handover.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{CochannelHandover.apply}}; linhas 389--402.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=389,caption={Aplicação da reassociação e conferência da redução agregada.},label={lst:ho-aplicacao}]
+    def apply(self, row, decision):
+        before = sum(self.current_powers.values())
+        forecast = self.forecasts[row, decision.selected_satellite_idx]
+        if sum(forecast.values()) >= before:
+            return None
+        self.t.reassign_service_grid_rows([row], [decision.selected_satellite_idx])
+        self.sync_geometry()
+        recalculated = self.physical()
+        np.testing.assert_allclose(list(recalculated.values()), list(forecast.values()), rtol=1e-11, atol=0)
+        error = 10 * np.log10(sum(recalculated.values()) / sum(forecast.values()))
+        self.errors_db.append(float(error))
+        self.current_powers = recalculated
+        self.performance(row)
+        return recalculated
+\end{lstlisting}
+A função de topologia chamada tanto nos ensaios temporários
+quanto na aplicação definitiva modifica somente os campos dependentes
+do satélite servidor. O centro da célula é usado para recalcular o
+apontamento do feixe; a identidade e as coordenadas da célula não são
+alteradas.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/topology/topology_imt_mss_dc.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{TopologyImtMssDc.reassign_service_grid_rows}}; linhas 1003--1043.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=1003,caption={Atualização do satélite servidor mantendo a célula de serviço.},label={lst:ho-geometria}]
+    def reassign_service_grid_rows(self, changed_rows, target_indices):
+        """Change only serving-satellite-dependent fields for fixed grid rows."""
+        state = self._service_grid_snapshot
+        changed_rows = np.asarray(changed_rows, dtype=int)
+        target_indices = np.asarray(target_indices, dtype=int)
+        if changed_rows.size == 0:
+            return
+        candidate_indices = state["candidate_satellite_indices"]
+        candidate_column = {
+            int(satellite_idx): column
+            for column, satellite_idx in enumerate(candidate_indices)
+        }
+        target_columns = np.array([
+            candidate_column[int(satellite_idx)]
+            for satellite_idx in target_indices
+        ], dtype=int)
+        grid_indices = self.beam_grid_idx[changed_rows]
+        satellite_positions = state[
+            "candidate_positions_enu"][target_columns]
+        cell_positions = state["grid_positions_enu"][grid_indices]
+        beam_vectors = cell_positions - satellite_positions
+        _, beam_azimuth, beam_elevation = cartesian_to_polar(
+            beam_vectors[:, 0],
+            beam_vectors[:, 1],
+            beam_vectors[:, 2],
+        )
+
+        self.serving_satellite_idx[changed_rows] = target_indices
+        self.space_station_x[changed_rows] = satellite_positions[:, 0]
+        self.space_station_y[changed_rows] = satellite_positions[:, 1]
+        self.space_station_z[changed_rows] = satellite_positions[:, 2]
+        self.lat[changed_rows] = state[
+            "candidate_latitudes"][target_columns]
+        self.lon[changed_rows] = state[
+            "candidate_longitudes"][target_columns]
+        self.height[changed_rows] = state[
+            "candidate_altitudes"][target_columns]
+        self.azimuth[changed_rows] = beam_azimuth
+        self.elevation[changed_rows] = beam_elevation
+        self.beam_ground_elev_angles[changed_rows] = state[
+            "candidate_elevations_deg"][grid_indices, target_columns]
+\end{lstlisting}
+A sincronização abaixo reconstrói as antenas e os caminhos até
+o sistema vítima a partir da topologia atualizada. Ela não sorteia
+novas posições de usuários nem uma nova atividade dos feixes.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/cochannel_handover.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{CochannelHandover.sync_geometry}}; linhas 271--282.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=271,caption={Sincronização das antenas e dos caminhos após a mudança de servidor.},label={lst:ho-sincronizacao}]
+    def sync_geometry(self):
+        s, t = self.s, self.t
+        s.bs.geom.set_global_coords(t.space_station_x, t.space_station_y,
+                                   t.space_station_z, elev=t.elevation)
+        s.bs.geom.set_local_coords(azim=t.azimuth)
+        s.bs.antenna = AntennaFactory.create_n_antennas(
+            s.parameters.imt.bs.antenna, s.bs.geom.pointn_azim_global,
+            s.bs.geom.pointn_elev_global, s.bs.num_stations)
+        # Taylor beams are cell-centred; add_beam metadata does not steer them.
+        for row in self.active:
+            s.bs.antenna[row].add_beam(t.azimuth[row], 90 - t.elevation[row])
+        s.paths_between_imt_and_sys = PropagationPath.create_default(s.system, s.bs)
+\end{lstlisting}
+Quando o cálculo de desempenho está habilitado,
+\texttt{CochannelHandover.performance} chama
+\texttt{update\_service\_links} para atualizar os enlaces do transmissor
+alterado até os usuários e recalcular a SINR. Na campanha dedicada à
+interferência, essa etapa pode estar desabilitada; a reavaliação da
+interferência recebida pelo FS continua sendo executada.
+
+\section{Consolidação do estado final}
+\label{sec:ap-ho-final}
+
+Após cada troca aceita, o controlador retorna ao início do laço
+apresentado no Código~\ref{lst:ho-controle}, usando as potências
+recalculadas para verificar a parada e escolher o próximo integrante
+do conjunto inicial. Ao término, o trecho abaixo recompõe também os
+arranjos físicos que possam ter sido modificados por avaliações
+rejeitadas e grava no objeto do sistema a interferência, o ruído e a
+INR finais.
+
+\noindent\textbf{Origem:} \texttt{\detokenize{sharc/cochannel_handover.py}}.\par
+\noindent\textbf{Função:} \texttt{\detokenize{CochannelHandover.run}}; linhas 563--569.\par
+\begin{lstlisting}[style=tccHandoverPython,firstnumber=563,caption={Consolidação da interferência e da INR no receptor vítima.},label={lst:ho-final}]
+        # Restore final physical arrays after rejected trials as well.
+        final = self.physical() if result["evaluated_candidates"] else baseline_powers
+        np.testing.assert_allclose(list(final.values()), list(result["powers"].values()), rtol=1e-11, atol=0)
+        total = sum(final.values())
+        s.system.rx_interference = np.array([10 * np.log10(total) if total else -np.inf])
+        s.system.thermal_noise = np.array([self.noise])
+        s.system.inr = s.system.rx_interference - s.system.thermal_noise
+\end{lstlisting}
+A rotina completa ainda compara identificadores das células,
+posições e atividade dos usuários, atividade dos feixes e associações
+feixe--usuário antes e depois do procedimento, lançando uma exceção se
+esses elementos forem alterados. Esses registros e verificações de
+auditoria, assim como a escrita dos arquivos de saída, foram omitidos
+das transcrições por não constituírem a regra de seleção de satélites.
+
+\endgroup
+
